@@ -46,7 +46,7 @@
 - Supports responsive phone, tablet, and desktop layouts.
 - Includes accessible light and dark themes with saved user preference.
 - Links project titles to their GitHub repositories and star counts to their stargazers pages, in the current tab.
-- Flips cards on click or tap to show recruiter-focused project context, a technical approach with three points, and concise project outcomes with documented achievements and metrics. Technology tags appear on the front.
+- Flips cards on click or tap to show concise recruiter-focused context, two technical points, and two project outcomes with documented achievements and metrics. Both faces retain the front's dimensions; technology tags appear on the front.
 - Uses a circular curved-arrow control at the top right of each face, with Show details / Show cover tooltips, keyboard access, Escape to return to the front, and reduced-motion support.
 
 ## Technology
@@ -81,7 +81,7 @@ The site is intentionally build-free. Repository metadata stays current, while p
 
 Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, stack, back overview, technical approach, and project outcomes. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
 
-The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, ordering, or an open card back. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack; flipping a row expands it to fit the back. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
+The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, ordering, or an open card back. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack. The front determines each card's dimensions in both views, so flipping never expands the card. The back's text region scrolls when needed, with the return control always visible; the region also supports keyboard scrolling. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
 
 Click or tap a card outside its links to flip it. Both faces have a circular curved-arrow control at the top right, with Show details / Show cover tooltips and project-specific accessible labels. The cover is also a native button that supports Enter and Space; the back's arrow or Escape returns to the front. The inactive face is inert and hidden from assistive technology, and focus moves to the visible face when a keyboard user flips a card. Search and category changes reset cards to their fronts. Both layouts respect reduced-motion preferences.
 
@@ -122,7 +122,7 @@ node --test tests/portfolio.test.cjs
 
 ## Updating card backs
 
-Each curated entry's `back` object in `index.html` contains an `overview`, three `highlights`, and an `outcomes` list. The back explains the problem, technical approach, and concrete achievements for a recruiter. Outcomes use short bullets with documented numbers, improvements, or completed deliverables rather than repeating the overview. Technology tags and repository links stay on the front.
+Each curated entry's `back` object in `index.html` contains a short `overview`, two `highlights`, and two `outcomes`. Aim for roughly 50–70 words so the context, technical approach, and achievements fit comfortably in Grid view. Outcomes use short bullets with documented numbers, improvements, or completed deliverables rather than repeating the overview. Technology tags and repository links stay on the front.
 
 All 20 project READMEs were reviewed on November 30, 2026. [README evidence](docs/project-back-evidence.json) records source line links and a SHA-256 fingerprint for each reviewed README. Outcomes emphasize achieved work and positive measured results. Keep hardware, workload, evaluation method and sample size with the metrics they qualify; distinguish test checks, execution accuracy, HTTP success and small experimental comparisons. Avoid invented gains, unmeasured impact, or presenting future work as a completed achievement.
 

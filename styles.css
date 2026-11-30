@@ -115,17 +115,20 @@ html[data-theme=light] .project-card,html[data-theme=light] .filters button{--ca
 .project-card[data-flipped=true] .card-inner{transform:rotateY(180deg)}
 .card-front,.card-back{grid-area:1/1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .card-front{display:flex;flex-direction:column}
-.card-back{position:absolute;inset:0;display:flex;flex-direction:column;gap:20px;padding:24px;transform:rotateY(180deg);background:linear-gradient(135deg,rgba(var(--category-rgb),.1),transparent 65%),var(--surface);pointer-events:none}
-.project-card[data-flipped=true] .card-front{position:absolute;inset:0;pointer-events:none}
-.project-card[data-flipped=true] .card-back{position:relative;inset:auto;pointer-events:auto}
-.card-back-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.card-back .card-summary{font-size:1rem;line-height:1.7}
-.card-detail-section{display:grid;gap:12px}
+.card-back{position:absolute;inset:0;min-height:0;display:flex;flex-direction:column;gap:12px;padding:20px;transform:rotateY(180deg);background:linear-gradient(135deg,rgba(var(--category-rgb),.1),transparent 65%),var(--surface);pointer-events:none}
+/* The front stays in normal flow and determines the size of both faces. */
+.project-card[data-flipped=true] .card-front{pointer-events:none}
+.project-card[data-flipped=true] .card-back{pointer-events:auto}
+.card-back-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.card-back-body{display:grid;align-content:start;gap:12px;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:var(--category-text) transparent;padding-right:4px}
+.card-back-body:focus-visible{outline:2px solid var(--category-text);outline-offset:2px}
+.card-back .card-summary{font-size:1rem;line-height:1.5}
+.card-detail-section{display:grid;gap:8px}
 .card-detail-section h4{margin:0;color:var(--category-text);font-size:.875rem;font-weight:600}
-.card-focus{display:grid;gap:8px;margin:0;padding-left:20px;font-size:1rem;overflow-wrap:anywhere}
+.card-focus{display:grid;gap:6px;margin:0;padding-left:20px;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
 .card-focus li::marker{color:var(--category-text)}
-.card-outcomes{border-top:1px solid var(--line);padding-top:16px}
-.card-outcomes .card-focus{color:var(--muted);line-height:1.65}
+.card-outcomes{border-top:1px solid var(--line);padding-top:12px}
+.card-outcomes .card-focus{color:var(--muted)}
 .card-visual{width:100%;aspect-ratio:16/9;display:block;position:relative;flex:none;overflow:hidden;border:0;padding:0;text-align:left;background:var(--cover-bg);container-type:inline-size;isolation:isolate;cursor:pointer}
 .card-visual:focus-visible{outline:3px solid var(--category-accent);outline-offset:-5px}
 .project-card button:focus-visible{outline-color:var(--category-text)}

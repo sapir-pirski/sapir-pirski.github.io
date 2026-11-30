@@ -141,10 +141,12 @@ function render() {
       </div>
       <div class="card-back" id="project-back-${project.id}" aria-hidden="true" inert>
         <div class="card-back-heading"><span class="card-category">${escapeHtml(project.category)}</span><button class="card-flip-control" type="button" data-flip-card aria-label="Show ${escapeHtml(title)} cover" aria-controls="project-front-${project.id}" title="Show cover">${flipIcon}</button></div>
+        <div class="card-back-body" role="region" aria-label="${escapeHtml(title)} details" tabindex="0">
         <h3>${escapeHtml(title)}</h3>
         <p class="card-summary">${escapeHtml(back.overview)}</p>
         ${back.highlights.length ? `<div class="card-detail-section"><h4>Technical approach</h4><ul class="card-focus">${back.highlights.map(highlight => `<li>${escapeHtml(highlight)}</li>`).join('')}</ul></div>` : ''}
         ${back.outcomes?.length ? `<div class="card-detail-section card-outcomes"><h4>Project outcomes</h4><ul class="card-focus">${back.outcomes.map(outcome => `<li>${escapeHtml(outcome)}</li>`).join('')}</ul></div>` : ''}
+        </div>
       </div>
       </div>
     </article>`;
