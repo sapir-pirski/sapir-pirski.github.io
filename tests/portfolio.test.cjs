@@ -203,7 +203,7 @@ test('search spans displayed titles, descriptions and stack, ignoring case and e
     ['React TypeScript', [3]],
     ['PDFs LangGraph', [1]],
     ['PyTorch SST-2', [6]],
-    ['FP8 fairly', [7]],
+    ['FP8 42.6%', [7]],
     ['cafe', [12]],
   ]) {
     app.search(query);
@@ -282,7 +282,7 @@ test('repository language sits between category and stars; links and footer remo
   assert.match(app.grid.innerHTML, /class="repo-language"[^>]*>Not reported<\/span>/);
 });
 
-test('cards show recruiter context, engineering details and a key challenge on accessible backs', async () => {
+test('cards show recruiter context, technical approach and concrete outcomes on accessible backs', async () => {
   const app = await load();
   app.search('Recruitment');
   assert.match(app.grid.innerHTML, /<button class="card-visual" type="button" data-flip-card/);
@@ -295,9 +295,10 @@ test('cards show recruiter context, engineering details and a key challenge on a
   assert.match(back, /<h4>Technical approach<\/h4>/);
   assert.match(back, /ModernBERT/);
   assert.match(back, /explicit consent/);
-  assert.match(back, /<h4>Key engineering challenge<\/h4>/);
-  assert.match(back, /interrupted sessions, and retries—while preventing duplicate bookings/);
-  assert.doesNotMatch(back, /Recorded result|128 Python tests|Project focus|class="skill-list"|<a\b/);
+  assert.match(back, /<h4>Project outcomes<\/h4>/);
+  assert.match(back, /24\/24 focused live-model/);
+  assert.match(back, /single booking/);
+  assert.doesNotMatch(back, /Key engineering challenge|Recorded result|Project focus|class="skill-list"|<a\b/);
   app.search('ModernBERT consent');
   assert.deepEqual(app.ids(), [1]);
 });
@@ -324,25 +325,31 @@ test('every curated project has README-backed recruiter copy and keeps technolog
     assert(evidence.claims.overview.length > 0, slug);
     assert.equal(evidence.claims.highlights.length, 3, slug);
     assert(evidence.claims.highlights.every(references => references.length > 0), slug);
-    assert.equal(typeof project.back.challenge, 'string', slug);
-    assert(project.back.challenge.length > 0, slug);
-    assert(back.includes(project.back.challenge), slug);
-    assert.match(back, /<h4>Key engineering challenge<\/h4>/);
-    assert(evidence.claims.challenge.length > 0, slug);
+    assert(Array.isArray(project.back.outcomes), slug);
+    assert(project.back.outcomes.length > 0, slug);
+    assert(project.back.outcomes.every(outcome => outcome.length > 0 && outcome !== project.back.overview), slug);
+    assert.match(back, /<h4>Project outcomes<\/h4>/);
+    assert.equal(evidence.claims.outcomes.length, project.back.outcomes.length, slug);
+    for (const [index, outcome] of project.back.outcomes.entries()) {
+      assert(back.includes(outcome.replaceAll('&', '&amp;')), slug);
+      assert(evidence.claims.outcomes[index].length > 0, slug);
+    }
+    assert.equal(project.back.challenge, undefined, slug);
+    assert.equal(evidence.claims.challenge, undefined, slug);
     assert.equal(project.back.result, undefined, slug);
     assert.equal(evidence.claims.result, undefined, slug);
-    assert.doesNotMatch(back, /Recorded result|card-result/);
+    assert.doesNotMatch(back, /Key engineering challenge|card-challenge|Recorded result|card-result/);
   }
 });
 
-test('README-derived overview, highlights and challenges are escaped before rendering', async () => {
+test('README-derived overview, highlights and outcomes are escaped before rendering', async () => {
   const customCatalog = JSON.parse(JSON.stringify(catalog));
   customCatalog['unlisted-web-app'] = {
     title:'Example project', summary:'Public project description', skills:[], category:'Apps',
     back:{
       overview:'<img src=x onerror=alert(1)>',
       highlights:['<script>alert(1)</script>', 'A & B', '"Quoted" evidence'],
-      challenge:'<a href="javascript:alert(1)">Click</a>',
+      outcomes:['<a href="javascript:alert(1)">Click</a>'],
     },
   };
   const app = await load([repository(50, 'unlisted-web-app', '2026-11-30T10:00:00Z')], true, {catalog:customCatalog});
