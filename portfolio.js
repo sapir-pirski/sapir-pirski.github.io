@@ -143,7 +143,7 @@ function render() {
         <div class="card-back-heading"><span class="card-category">${escapeHtml(project.category)}</span><button class="card-flip-control" type="button" data-flip-card aria-label="Show ${escapeHtml(title)} cover" aria-controls="project-front-${project.id}" title="Show cover">${flipIcon}</button></div>
         <h3>${escapeHtml(title)}</h3>
         <p class="card-summary">${escapeHtml(back.overview)}</p>
-        ${back.highlights.length ? `<div class="card-detail-section"><h4>Engineering highlights</h4><ul class="card-focus">${back.highlights.map(highlight => `<li>${escapeHtml(highlight)}</li>`).join('')}</ul></div>` : ''}
+        ${back.highlights.length ? `<div class="card-detail-section"><h4>Technical approach</h4><ul class="card-focus">${back.highlights.map(highlight => `<li>${escapeHtml(highlight)}</li>`).join('')}</ul></div>` : ''}
         ${back.challenge ? `<div class="card-detail-section card-challenge"><h4>Key engineering challenge</h4><p>${escapeHtml(back.challenge)}</p></div>` : ''}
       </div>
       </div>

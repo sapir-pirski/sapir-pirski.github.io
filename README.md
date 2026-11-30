@@ -46,7 +46,7 @@
 - Supports responsive phone, tablet, and desktop layouts.
 - Includes accessible light and dark themes with saved user preference.
 - Links project titles to their GitHub repositories and star counts to their stargazers pages, in the current tab.
-- Flips cards on click or tap to show recruiter-focused project context, three engineering highlights, and one concise key engineering challenge. Technology tags appear on the front.
+- Flips cards on click or tap to show recruiter-focused project context, a technical approach with three points, and one concise key engineering challenge. Technology tags appear on the front.
 - Uses a circular curved-arrow control at the top right of each face, with Show details / Show cover tooltips, keyboard access, Escape to return to the front, and reduced-motion support.
 
 ## Technology
@@ -79,7 +79,7 @@ Responsive portfolio cards
 
 The site is intentionally build-free. Repository metadata stays current, while presentation details remain curated in the JSON catalog inside [`index.html`](index.html). Card rendering lives in [`portfolio.js`](portfolio.js).
 
-Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, stack, back overview, engineering highlights, and key engineering challenge. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
+Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, stack, back overview, technical approach, and key engineering challenge. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
 
 The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, ordering, or an open card back. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack; flipping a row expands it to fit the back. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
 

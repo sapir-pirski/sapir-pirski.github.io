@@ -292,7 +292,7 @@ test('cards show recruiter context, engineering details and a key challenge on a
   assert.match(app.grid.innerHTML, /aria-controls="project-front-1" title="Show cover"/);
   const back = app.grid.innerHTML.split('<div class="card-back"')[1];
   assert(back.includes(catalog['technion-genai-recruitment-assistant'].back.overview));
-  assert.match(back, /<h4>Engineering highlights<\/h4>/);
+  assert.match(back, /<h4>Technical approach<\/h4>/);
   assert.match(back, /ModernBERT/);
   assert.match(back, /explicit consent/);
   assert.match(back, /<h4>Key engineering challenge<\/h4>/);
