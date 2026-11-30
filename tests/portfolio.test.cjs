@@ -392,6 +392,60 @@ test('repository links and text selection do not flip cards; explicit controls s
   assert.equal(card.dataset.flipped, 'true');
 });
 
+test('opening another card closes the previous one and transfers focus in either view', async () => {
+  const app = await load();
+  const first = cardFixture(app);
+  const second = cardFixture(app);
+  first.coverButton.focus();
+  first.click(first.coverButton);
+  second.coverButton.focus();
+  second.click(second.coverButton);
+  assert.equal(first.card.dataset.flipped, 'false');
+  assert.equal(first.front.inert, false);
+  assert.equal(first.back.inert, true);
+  assert.equal(first.front.attributes['aria-hidden'], 'false');
+  assert.equal(first.back.attributes['aria-hidden'], 'true');
+  assert.equal(first.coverButton.attributes['aria-expanded'], 'false');
+  assert.equal(second.card.dataset.flipped, 'true');
+  assert.equal(second.front.inert, true);
+  assert.equal(second.back.inert, false);
+  assert.equal(app.context.document.activeElement, second.returnButton);
+
+  app.selectView('compact');
+  first.click(first.front);
+  assert.equal(first.card.dataset.flipped, 'true');
+  assert.equal(second.card.dataset.flipped, 'false');
+  assert.equal(second.front.inert, false);
+  assert.equal(second.back.inert, true);
+  assert.equal(second.coverButton.attributes['aria-expanded'], 'false');
+  assert.equal(app.context.document.activeElement, first.returnButton);
+  first.click(first.returnButton);
+  assert.equal(first.card.dataset.flipped, 'false');
+  assert.equal(second.card.dataset.flipped, 'false');
+
+  second.coverButton.focus();
+  second.click(second.coverButton);
+  assert.equal(second.card.dataset.flipped, 'true');
+  assert.equal(first.card.dataset.flipped, 'false');
+});
+
+test('search and category changes release the old open card before replacing the collection', async () => {
+  for (const reset of [app => app.search('Recruitment'), app => app.select('Apps')]) {
+    const app = await load();
+    const removed = cardFixture(app);
+    removed.coverButton.focus();
+    removed.click(removed.coverButton);
+    reset(app);
+    assert.doesNotMatch(app.grid.innerHTML, /data-flipped="true"/);
+    removed.card.querySelector = () => { throw new Error('Removed card should no longer be accessed'); };
+    const current = cardFixture(app);
+    current.coverButton.focus();
+    current.click(current.coverButton);
+    assert.equal(current.card.dataset.flipped, 'true');
+    assert.equal(app.context.document.activeElement, current.returnButton);
+  }
+});
+
 test('Escape returns to the cover and view switching preserves each card flip state', async () => {
   const app = await load();
   const first = cardFixture(app);

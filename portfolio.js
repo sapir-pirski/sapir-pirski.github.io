@@ -15,6 +15,7 @@ let projects = [];
 let filter = 'All';
 let projectsLoaded = false;
 let projectView = 'grid';
+let flippedCard = null;
 try {
   if (localStorage.getItem('portfolio-view') === 'compact') projectView = 'compact';
 } catch {}
@@ -122,6 +123,7 @@ function render() {
     button.querySelector('.filter-count').textContent = numberFormatter.format(count);
     button.setAttribute('aria-label', `${button.dataset.filter}, ${count} ${count === 1 ? 'project' : 'projects'}`);
   });
+  flippedCard = null;
   grid.innerHTML = visible.map((project, index) => {
     const {title, summary, skills, cover, coverTitle, back} = presentationFor(project);
     return `<article class="project-card" data-category="${escapeHtml(project.category)}" data-flipped="false" aria-labelledby="project-${project.id}">
@@ -157,10 +159,13 @@ function render() {
 }
 
 function setCardFlipped(card, flipped) {
+  const moveFocus = card.contains(document.activeElement) || (flipped && flippedCard?.contains(document.activeElement));
+  if (flipped && flippedCard && flippedCard !== card) setCardFlipped(flippedCard, false);
   const front = card.querySelector('.card-front');
   const back = card.querySelector('.card-back');
-  const moveFocus = card.contains(document.activeElement);
   card.dataset.flipped = String(flipped);
+  if (flipped) flippedCard = card;
+  else if (flippedCard === card) flippedCard = null;
   front.inert = flipped;
   back.inert = !flipped;
   front.setAttribute('aria-hidden', String(flipped));
