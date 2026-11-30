@@ -315,14 +315,14 @@ test('every curated project has README-backed recruiter copy and keeps technolog
     const front = card.slice(0, split);
     const back = card.slice(split);
     assert.notEqual(project.back.overview, project.summary, slug);
-    assert.equal(project.back.highlights.length, 2, slug);
+    assert.equal(project.back.highlights.length, 5, slug);
     assert(back.includes(project.back.overview), slug);
     assert.equal((front.match(/class="skill-list"/g) || []).length, 1, slug);
     assert.doesNotMatch(back, /class="skill-list"|class="card-repository"|<a\b|Project focus/);
     const evidence = backEvidence.projects[slug];
     assert.match(evidence.readme_sha256, /^[a-f0-9]{64}$/);
     assert(evidence.claims.overview.length > 0, slug);
-    assert.equal(evidence.claims.highlights.length, 2, slug);
+    assert.equal(evidence.claims.highlights.length, 5, slug);
     assert(evidence.claims.highlights.every(references => references.length > 0), slug);
     assert.equal(project.back.outcomes, undefined, slug);
     assert.equal(evidence.claims.outcomes, undefined, slug);

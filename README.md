@@ -46,7 +46,7 @@
 - Supports responsive phone, tablet, and desktop layouts.
 - Includes accessible light and dark themes with saved user preference.
 - Links project titles to their GitHub repositories and star counts to their stargazers pages, in the current tab.
-- Flips cards on click or tap to show concise recruiter-focused context and two technical points. Both faces retain the front's dimensions; technology tags appear on the front.
+- Flips cards on click or tap to show recruiter-focused context and five specific project details. Both faces retain the front's dimensions; technology tags appear on the front.
 - Uses a circular curved-arrow control at the top right of each face, with Show details / Show cover tooltips, keyboard access, Escape to return to the front, and reduced-motion support.
 
 ## Technology
@@ -122,7 +122,7 @@ node --test tests/portfolio.test.cjs
 
 ## Updating card backs
 
-Each curated entry's `back` object in `index.html` contains a short `overview` and two `highlights`, shown under “Project details”. Keep the context and project details concise so they fit comfortably in Grid view. Technology tags and repository links stay on the front.
+Each curated entry's `back` object in `index.html` contains a short `overview` and five `highlights`, shown under “Project details”. Use distinct, concise points about the project's workflows, architecture, data handling, model choices and deployment where relevant. The front still determines the card size, and overflow stays inside the text region. Technology tags and repository links stay on the front.
 
 All 20 project READMEs were reviewed on November 30, 2026. [README evidence](docs/project-back-evidence.json) records source line links and a SHA-256 fingerprint for each reviewed README. Keep the copy grounded in the documented implementation and project scope. Avoid invented gains, unmeasured impact, or presenting future work as a completed achievement.
 

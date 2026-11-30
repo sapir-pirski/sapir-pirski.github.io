@@ -87,8 +87,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A PDF and listening workspace for focused IELTS practice, locally or in private cloud hosting.",
       "highlights": [
-        "Renders nearby PDF pages and streams media with byte-range requests.",
-        "Saves reading positions and audio preferences in the browser."
+        "Renders nearby PDF pages on demand and releases distant canvases to manage long documents.",
+        "Streams PDFs and audio with byte-range requests, supporting partial loading, seeking and playback-speed controls.",
+        "Saves reading positions and audio preferences in the browser for returning study sessions.",
+        "Shares one interface across a local Node server and private Cloudflare Worker/R2 hosting.",
+        "Scans local material folders and falls back to a built catalog when originals are unavailable."
       ]
     }
   },
@@ -127,8 +130,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "An academic multi-agent assistant for job questions, candidate context and interview scheduling.",
       "highlights": [
-        "Combines four agents, cited PDF retrieval and consent-based SQL bookings.",
-        "Exports a fine-tuned ModernBERT classifier to INT8 ONNX for CPU inference."
+        "Coordinates one main agent and three specialist advisors for job information, scheduling and conversation closure.",
+        "Retrieves job-specific PDF passages and validates source citations before presenting answers to candidates.",
+        "Uses consent-based SQL bookings with validated slots, database constraints and durable confirmation receipts.",
+        "Persists candidate context, graph checkpoints and response receipts so interrupted requests can resume from completed steps.",
+        "Fine-tunes ModernBERT for conversation closure and exports a checksum-verified INT8 ONNX model for CPU inference."
       ]
     }
   },
@@ -167,8 +173,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A multilingual, mobile-friendly practice app for Israel’s Skipper 30 and 60 exams.",
       "highlights": [
-        "Keeps session ordering stable and protects order-dependent answer choices.",
-        "Combines Hebrew RTL, translation help, enlarged images and service-worker caching."
+        "Imports the question bank from five Word documents, preserving source answers and original illustrations.",
+        "Randomizes eligible theory questions while keeping session navigation and order-dependent answer choices stable.",
+        "Provides English and Russian translation help alongside a complete Hebrew right-to-left interface.",
+        "Supports enlarged question images, mobile safe areas, landscape orientation and touch-friendly navigation.",
+        "Caches app assets with a service worker for repeat visits on slow or interrupted connections."
       ]
     }
   },
@@ -207,8 +216,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A Solana devnet reference platform with games, settlement, an AI copilot and monitoring.",
       "highlights": [
-        "Pairs Anchor vaults and fairness proofs with durable transaction recovery.",
-        "Limits the copilot to wallet-scoped, non-signing tools and usage budgets."
+        "Implements Anchor game state machines with program-owned vaults, settlement, refunds and pause controls.",
+        "Verifies fairness directly from Solana data so the proof does not depend on the application API.",
+        "Persists transaction intents and recovers pending confirmations across RPC failures and browser refreshes.",
+        "Builds replay-safe D1 projections from finalized chain events for consistent game history.",
+        "Constrains the AI copilot to wallet-scoped, non-signing tools with usage budgets and auditable traces."
       ]
     }
   },
@@ -247,8 +259,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A maritime research pilot that turns public sources into traceable, reviewable business recommendations.",
       "highlights": [
-        "Tracks source history in SQLite; validates and scores LLM analysis.",
-        "Exports review reports and presentations with request, token and cost tracking."
+        "Stores source URLs, timestamps and content hashes in SQLite, preserving evidence history between research runs.",
+        "Combines schema-validated LLM analysis with official-source fact baselines to inform research recommendations.",
+        "Uses deterministic scoring to prioritize licensing opportunities and make recommendations easier to inspect.",
+        "Routes research claims through named human-review and publication approval gates.",
+        "Exports reports and executive presentations while tracking provider requests, failures, token use and research costs."
       ]
     }
   },
@@ -287,8 +302,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A quantization study comparing BF16 and FP8 serving of Qwen2.5-7B on one H100.",
       "highlights": [
-        "Implements quantizers and controls workload settings for latency/memory comparisons.",
-        "Automates GPU provisioning, benchmark execution, artifact collection and shutdown."
+        "Implements symmetric, asymmetric and per-channel weight quantization to expose the underlying numerical trade-offs.",
+        "Measures reconstruction error, signal-to-noise ratio and theoretical memory savings when quantizing weights with outliers.",
+        "Compares BF16 and FP8 serving of the same model on one H100 with controlled request settings.",
+        "Records throughput, first-token latency, decode latency and loaded model allocation for each serving configuration.",
+        "Automates cloud GPU provisioning, notebook execution, result collection and VM shutdown for repeatable experiments."
       ]
     }
   },
@@ -327,8 +345,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A GPT-2 Large training study comparing single-GPU, multi-node TCP and NVLink performance.",
       "highlights": [
-        "Controls training settings and separates compute from NCCL communication costs.",
-        "Automates cloud runs, logs, comparison plots and workload cleanup."
+        "Compares GPT-2 Large training across single-GPU, multi-node TCP and single-node NVLink topologies.",
+        "Controls BF16, per-GPU batch size and optimizer steps in the required one-GPU versus four-node comparison.",
+        "Probes batch-size limits to identify out-of-memory boundaries before selecting a training configuration.",
+        "Uses NCCL logs and communication measurements to separate gradient synchronization from GPU compute time.",
+        "Automates Kubernetes/SkyPilot runs, captures training logs and comparison plots, and cleans up cloud workloads."
       ]
     }
   },
@@ -367,8 +388,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A research-only ClinVar API with deterministic triage and auditable LLM explanations.",
       "highlights": [
-        "Normalizes variant evidence and validates explanations against fixed scores and labels.",
-        "Separates batch jobs from online scoring, with metrics and cost tracing."
+        "Normalizes ClinVar variant identities and identifier aliases into PostgreSQL for consistent evidence lookup.",
+        "Preserves release metadata, evidence provenance and conflicting classifications throughout the ingestion pipeline.",
+        "Validates explanation schemas and citations while keeping deterministic labels, scores and evidence separate from generated wording.",
+        "Separates serverless batch processing from online scoring to support distinct ingestion and API workflows.",
+        "Connects request IDs, structured logs, metrics and LLM cost traces for debugging and auditability."
       ]
     }
   },
@@ -407,8 +431,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A transparent GPT-2 PPO notebook for studying reward optimization and policy drift.",
       "highlights": [
-        "Implements rollouts, KL control, GAE, clipped updates and value learning.",
-        "Runs multi-seed ablations with stability diagnostics and automated H100 execution."
+        "Implements GPT-2 rollouts, log probabilities, KL penalties and clipped policy updates directly in PyTorch.",
+        "Includes generalized advantage estimation, critic learning and value clipping so PPO internals remain inspectable.",
+        "Runs controlled ablations of reward scaling, PPO epochs, clipping settings and critic removal.",
+        "Compares multiple seeds with confidence intervals and dashboards for reward, policy drift and training stability.",
+        "Automates H100 execution, copies back the executed notebook and shuts down the cloud VM."
       ]
     }
   },
@@ -447,8 +474,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A Dockerized policy assistant with document-grounded answers, conversation context and bounded validation.",
       "highlights": [
-        "Routes and decomposes questions; preserves source headings and citations.",
-        "Uses memory for follow-ups and bounds retries with token/latency tracing."
+        "Routes banking questions before embedding and decomposes complex requests into focused retrieval queries.",
+        "Preserves document headings and source citations through retrieval so policy answers remain traceable.",
+        "Uses session memory to resolve follow-up references while retrieving policy facts from documents.",
+        "Validates answer quality and bounds retry attempts before returning the final response.",
+        "Traces token usage, retrieval activity and latency to compare configurations and debug answer failures."
       ]
     }
   },
@@ -487,8 +517,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A reproducible Airflow workflow for coding-agent execution, SWE-bench evaluation and experiment tracking.",
       "highlights": [
-        "Parameterizes tasks, models, workers and cost limits in Airflow.",
-        "Isolates execution in Docker and preserves MLflow/S3-compatible artifacts."
+        "Parameterizes dataset splits, task slices, model selection, worker count and cost limits through an Airflow DAG.",
+        "Runs coding agents in isolated Docker tasks and preserves their predictions and execution trajectories.",
+        "Evaluates generated patches with the SWE-bench harness, retaining commands and evaluation logs.",
+        "Tracks experiment metrics, manifests and artifacts in MLflow for repeatable run comparisons.",
+        "Supports S3-compatible artifact archives and an automated cloud VM runner for remote evaluation."
       ]
     }
   },
@@ -527,8 +560,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A FinanceBench evaluation lab separating retrieval quality from financial-answer correctness.",
       "highlights": [
-        "Compares prompts, reranking and chunk sizes across FAISS and pgvector.",
-        "Measures answer support, page recall and faithfulness on defined evaluation slices."
+        "Builds BGE document embeddings with FAISS and an additional managed PostgreSQL/pgvector retrieval path.",
+        "Keeps gold company, filing and page metadata out of retrieval and uses it only during evaluation.",
+        "Compares prompt ablations, context depth, cross-encoder reranking and multiple chunk sizes in controlled experiments.",
+        "Checks answer correctness, citations, numerical support and evidence-page recall as separate evaluation signals.",
+        "Runs faithfulness on a defined example slice, keeping that measure distinct from factual answer correctness."
       ]
     }
   },
@@ -567,8 +603,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A self-hosted text-to-SQL proof of concept with repair, evaluation and H100 observability.",
       "highlights": [
-        "Bounds SQL generation and repair with schema pruning and value grounding.",
-        "Separates execution accuracy from HTTP load metrics; traces serving bottlenecks."
+        "Orchestrates a bounded LangGraph loop that generates, executes, verifies and revises SQL queries.",
+        "Uses schema pruning and value grounding against BIRD SQLite databases to guide SQL generation.",
+        "Preserves per-iteration query histories to compare baseline and tuned execution accuracy.",
+        "Keeps SQL correctness separate from HTTP success and latency in serving-load experiments.",
+        "Combines agent traces and serving metrics to inspect queueing, prefill, decode, cache usage and tail latency."
       ]
     }
   },
@@ -607,8 +646,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "An H100 inference study guided by roofline analysis and profiler evidence.",
       "highlights": [
-        "Distinguishes memory, compute and launch bottlenecks with CUDA timing.",
-        "Compares KV caching, BF16, compilation and CUDA Graph decode execution."
+        "Builds arithmetic-intensity experiments with CUDA event timing to distinguish compute-bound and memory-limited workloads.",
+        "Uses profiler evidence to identify bottlenecks before changing the inference implementation.",
+        "Optimizes greedy decoding with KV caching, BF16 and compilation while retaining baseline and optimized traces.",
+        "Measures kernel-launch overhead and graph breaks to understand where compilation helps or stalls.",
+        "Compares eager execution, compiled decoding and manually captured CUDA Graph replay under controlled benchmarks."
       ]
     }
   },
@@ -647,8 +689,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "An educational notebook evaluating captioning, visual questions and small-set image recognition.",
       "highlights": [
-        "Combines BLIP, CLIP and face alignment across CUDA, MPS or CPU.",
-        "Compares repeated recognition splits and an optional ArcFace baseline."
+        "Uses BLIP for image captioning and visual question answering in a reproducible notebook workflow.",
+        "Combines CLIP embeddings with face alignment for similarity-based recognition on a small image set.",
+        "Batches model inference across CUDA, Apple MPS or CPU depending on available hardware.",
+        "Reports task-specific errors, confusion matrices and repeated random splits to examine model stability.",
+        "Compares general-purpose CLIP with an optional ArcFace baseline within a controlled educational experiment."
       ]
     }
   },
@@ -687,8 +732,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A cloud pipeline for containerized, multi-node PyTorch training on GPU Kubernetes.",
       "highlights": [
-        "Connects Docker, a container registry, GPU Operator and SkyPilot.",
-        "Configures torchrun/NCCL workers with saved logs and guarded cleanup."
+        "Packages a consistent CUDA training environment in Docker and publishes it through a container registry.",
+        "Connects Kubernetes, the NVIDIA GPU Operator and SkyPilot to provision and launch GPU workers.",
+        "Configures torchrun ranks and NCCL communication across two H200 nodes for OPT-1.3B fine-tuning.",
+        "Captures training logs and validates deployment artifacts so distributed execution can be inspected afterward.",
+        "Provides guarded cloud cleanup and a separate verification command for checking the deployment state."
       ]
     }
   },
@@ -727,8 +775,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A tool-using analyst for the public Bitext support dataset, available in chat or CLI.",
       "highlights": [
-        "Routes mixed questions through deterministic branches and bounded ReAct execution.",
-        "Separates user memory from dataset evidence, with typed MCP tools and traces."
+        "Routes structured, unstructured and mixed-scope questions through deterministic workflow branches.",
+        "Uses a bounded ReAct loop when the model needs to choose dataset-analysis tools dynamically.",
+        "Exposes typed MCP tools with structured inputs, lexical retrieval and row-level evidence.",
+        "Persists conversation checkpoints separately from user profiles and requests confirmation before recommended queries run.",
+        "Adds trace logging and deterministic evaluation gates to inspect routing, grounding and tool behavior."
       ]
     }
   },
@@ -767,8 +818,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "An SST-2 optimization study of numerical stability, regularization and optimizer behavior.",
       "highlights": [
-        "Implements Bag-of-Words logistic regression and stable training directly in PyTorch.",
-        "Compares learning rates, batch sizes, L1 sparsity and optimizer geometry."
+        "Builds Bag-of-Words features and logistic regression directly in PyTorch for SST-2 sentiment classification.",
+        "Implements stable losses and the training loop explicitly to expose numerical and optimization behavior.",
+        "Sweeps learning rates and batch sizes, comparing convergence, validation accuracy and loss curves.",
+        "Studies L1 regularization, feature sparsity and proximal updates that drive weights to exact zeros.",
+        "Compares GD, Momentum, AdaGrad and Adam through trajectories on convex and non-convex objective surfaces."
       ]
     }
   },
@@ -807,8 +861,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "An API that explains a public GitHub repository’s purpose, architecture and technologies.",
       "highlights": [
-        "Prioritizes source files within context limits and treats content as untrusted.",
-        "Validates JSON and handles provider failures with bounded retries and logs."
+        "Prioritizes README files, dependency manifests, documentation and source files that explain repository intent and architecture.",
+        "Skips generated and binary content, applying file-count, per-file and total-character budgets before prompting.",
+        "Treats repository content as untrusted reference material, separating it from the model’s operating instructions.",
+        "Validates structured JSON responses and supports configurable Nebius or OpenAI model providers.",
+        "Handles rate limits, missing context and provider failures through explicit HTTP errors, bounded retries and logs."
       ]
     }
   },
@@ -847,8 +904,11 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
     "back": {
       "overview": "A reproducible QLoRA and attention study with held-out evaluation and token-level visualizations.",
       "highlights": [
-        "Adapts SmolLM2 and Flan-T5 using frozen 4-bit weights and LoRA.",
-        "Evaluates word-overlap F1 and visualizes token-level attention changes."
+        "Fine-tunes SmolLM2 and Flan-T5 with frozen 4-bit base weights and small LoRA adapters.",
+        "Uses Dolly question-answer data in causal and seq2seq experiments executed on a Colab L4 GPU.",
+        "Separates fitting, validation and held-out examples; evaluates word-overlap F1, answer-level control and repetition.",
+        "Visualizes scaled dot-product and multi-head attention to inspect relationships between input tokens.",
+        "Compares attention patterns before and after changing a single token in the input sentence."
       ]
     }
   }
