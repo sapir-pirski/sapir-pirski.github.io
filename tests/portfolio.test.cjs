@@ -67,6 +67,8 @@ async function load(data = repositories, ok = true, options = {}) {
   const context = vm.createContext({
     document:{
       documentElement:{dataset:{theme:'dark'}},
+      activeElement:null,
+      getSelection:() => ({toString:() => ''}),
       querySelector(selector) {
         assert(selector in elements, `Unexpected element: ${selector}`);
         return elements[selector];
@@ -101,6 +103,39 @@ async function load(data = repositories, ok = true, options = {}) {
     },
     select(category) { buttons.find(button => button.dataset.filter === category).emit('click'); },
     counts:() => Object.fromEntries(buttons.map(button => [button.dataset.filter, button.count.textContent])),
+  };
+}
+
+function cardFixture(app) {
+  const card = element();
+  const front = element();
+  const back = element();
+  const coverButton = element();
+  const returnButton = element();
+  const link = element();
+  card.dataset.flipped = 'false';
+  front.inert = false;
+  back.inert = true;
+  front.setAttribute('aria-hidden', 'false');
+  back.setAttribute('aria-hidden', 'true');
+  coverButton.setAttribute('aria-expanded', 'false');
+  card.querySelector = selector => ({'.card-front':front, '.card-back':back})[selector];
+  front.querySelector = () => coverButton;
+  back.querySelector = () => returnButton;
+  card.contains = node => [card, front, back, coverButton, returnButton, link].includes(node);
+  for (const [target, interactive, trigger] of [
+    [card, false, false], [front, false, false], [back, false, false],
+    [coverButton, true, true], [returnButton, true, true], [link, true, false],
+  ]) {
+    target.closest = selector => {
+      if (selector === '.project-card') return card;
+      if (selector === '[data-flip-card]') return trigger ? target : null;
+      return interactive ? target : null;
+    };
+    target.focus = () => { app.context.document.activeElement = target; };
+  }
+  return {card, front, back, coverButton, returnButton, link,
+    click(target = card) { app.grid.emit('click', {target}); },
   };
 }
 
@@ -238,11 +273,100 @@ test('repository language sits between category and stars; links and footer remo
     const title = card.match(/<h3[^>]*><a href="([^"]+)">/);
     const stars = card.match(/<a class="repo-stars" href="([^"]+)"/);
     assert.equal(stars[1], `${title[1]}/stargazers`);
-    assert.equal((card.match(/<a\b/g) || []).length, 2);
+    assert.equal((card.match(/<a\b/g) || []).length, 3);
+    assert(card.includes(`<a class="card-repository" href="${title[1]}">View on GitHub</a>`));
     assert.doesNotMatch(card, /card-footer|<time|data-project-details|target=/);
   }
   assert.match(app.grid.innerHTML, /GitHub star count unavailable/);
   assert.match(app.grid.innerHTML, /class="repo-language"[^>]*>Not reported<\/span>/);
+});
+
+test('cards render native flip controls and a hidden text back with project focus', async () => {
+  const app = await load();
+  app.search('Recruitment');
+  assert.match(app.grid.innerHTML, /<button class="card-visual" type="button" data-flip-card/);
+  assert.match(app.grid.innerHTML, /aria-controls="project-back-1" aria-expanded="false"/);
+  assert.match(app.grid.innerHTML, /class="card-back" id="project-back-1" aria-hidden="true" inert/);
+  assert.match(app.grid.innerHTML, /Show cover<\/button>/);
+  assert.match(app.grid.innerHTML, /<h4>Project focus<\/h4>/);
+  assert.match(app.grid.innerHTML, /<li>Job documents<\/li>/);
+  assert.match(app.grid.innerHTML, /<li>Candidate chat<\/li>/);
+  assert.match(app.grid.innerHTML, /<li>Interviews<\/li>/);
+  app.search('Job documents');
+  assert.deepEqual(app.ids(), [1]);
+});
+
+test('cover and card clicks flip both ways and keep inactive faces inaccessible', async () => {
+  const app = await load();
+  const {card, front, back, coverButton, returnButton, click} = cardFixture(app);
+  coverButton.focus();
+  click(coverButton);
+  assert.equal(card.dataset.flipped, 'true');
+  assert.equal(front.inert, true);
+  assert.equal(back.inert, false);
+  assert.equal(front.attributes['aria-hidden'], 'true');
+  assert.equal(back.attributes['aria-hidden'], 'false');
+  assert.equal(coverButton.attributes['aria-expanded'], 'true');
+  assert.equal(app.context.document.activeElement, returnButton);
+  click(back);
+  assert.equal(card.dataset.flipped, 'false');
+  assert.equal(front.inert, false);
+  assert.equal(back.inert, true);
+  assert.equal(front.attributes['aria-hidden'], 'false');
+  assert.equal(back.attributes['aria-hidden'], 'true');
+  assert.equal(coverButton.attributes['aria-expanded'], 'false');
+  assert.equal(app.context.document.activeElement, coverButton);
+  click();
+  click(returnButton);
+  assert.equal(card.dataset.flipped, 'false');
+});
+
+test('repository links and text selection do not flip cards; explicit controls still work', async () => {
+  const app = await load();
+  const {card, coverButton, link, click} = cardFixture(app);
+  click(link);
+  assert.equal(card.dataset.flipped, 'false');
+  app.context.document.getSelection = () => ({toString:() => 'Selected project text'});
+  click();
+  assert.equal(card.dataset.flipped, 'false');
+  click(coverButton);
+  assert.equal(card.dataset.flipped, 'true');
+  click(link);
+  assert.equal(card.dataset.flipped, 'true');
+});
+
+test('Escape returns to the cover and view switching preserves each card flip state', async () => {
+  const app = await load();
+  const first = cardFixture(app);
+  const second = cardFixture(app);
+  first.coverButton.focus();
+  first.click(first.coverButton);
+  app.selectView('compact');
+  assert.equal(first.card.dataset.flipped, 'true');
+  assert.equal(second.card.dataset.flipped, 'false');
+  const key = {target:first.returnButton, key:'Escape', preventDefault() { this.prevented = true; }};
+  app.grid.emit('keydown', key);
+  assert.equal(key.prevented, true);
+  assert.equal(first.card.dataset.flipped, 'false');
+  assert.equal(app.context.document.activeElement, first.coverButton);
+  key.prevented = false;
+  app.grid.emit('keydown', key);
+  assert.equal(key.prevented, false);
+  app.selectView('grid');
+  assert.equal(app.grid.dataset.view, 'grid');
+});
+
+test('IELTS participates in sorting, filtering and flip content without changing existing projects', async () => {
+  const app = await load([...repositories, repository(13, 'ielts-study-studio', '2026-11-30T14:00:00Z', {language:'JavaScript'})]);
+  assert.equal(app.ids()[0], 13);
+  app.select('Apps');
+  app.search('Listening audio');
+  assert.deepEqual(app.ids(), [13]);
+  assert.match(app.grid.innerHTML, /IELTS Study Studio/);
+  assert.match(app.grid.innerHTML, /<li>Saved progress<\/li>/);
+  assert.match(app.grid.innerHTML, /ielts-study-studio-illustrated.webp/);
+  app.selectView('compact');
+  assert.deepEqual(app.ids(), [13]);
 });
 
 test('API errors do not report zero projects, while a real empty collection does', async () => {

@@ -2191,6 +2191,102 @@
           }
         }
       ]
+    },
+    "ielts-study-studio": {
+      "repository": "https://github.com/sapir-pirski/ielts-study-studio",
+      "verified_on": "2026-11-30",
+      "skills": [
+        {
+          "displayed_skill": "JavaScript",
+          "repository_evidence": [
+            {
+              "path": "README.md",
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L96",
+              "matching_text": "| Interface | HTML, CSS, and native JavaScript modules in [`web/`](web/) |"
+            }
+          ],
+          "linkedin": {
+            "exact_name_status": "not_confirmed",
+            "related_verified_skills": []
+          }
+        },
+        {
+          "displayed_skill": "Node.js",
+          "repository_evidence": [
+            {
+              "path": "server.mjs",
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/server.mjs#L1",
+              "matching_text": "import { createServer } from 'node:http';"
+            },
+            {
+              "path": "README.md",
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L98",
+              "matching_text": "| Local server | Node.js HTTP server with byte-range responses for PDFs and audio |"
+            }
+          ],
+          "linkedin": {
+            "exact_name_status": "not_confirmed",
+            "related_verified_skills": []
+          }
+        },
+        {
+          "displayed_skill": "PDF.js",
+          "repository_evidence": [
+            {
+              "path": "package.json",
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/package.json#L8",
+              "matching_text": "    \"pdfjs-dist\": \"6.5.438\""
+            },
+            {
+              "path": "README.md",
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L97",
+              "matching_text": "| PDF rendering | PDF.js, with nearby pages rendered on demand and distant canvases released |"
+            }
+          ],
+          "linkedin": {
+            "exact_name_status": "not_confirmed",
+            "related_verified_skills": []
+          }
+        },
+        {
+          "displayed_skill": "Cloudflare Workers",
+          "repository_evidence": [
+            {
+              "path": "worker/handler.mjs",
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/worker/handler.mjs#L37",
+              "matching_text": "    async fetch(request, env) {"
+            },
+            {
+              "path": "README.md",
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L99",
+              "matching_text": "| Hosted storage | Cloudflare Worker for the interface and private R2 storage for materials |"
+            }
+          ],
+          "linkedin": {
+            "exact_name_status": "not_confirmed",
+            "related_verified_skills": []
+          }
+        },
+        {
+          "displayed_skill": "Cloudflare R2",
+          "repository_evidence": [
+            {
+              "path": "worker/handler.mjs",
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/worker/handler.mjs#L112",
+              "matching_text": "          const object = await env.BUCKET.get(key, range ? { range } : undefined);"
+            },
+            {
+              "path": "README.md",
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L99",
+              "matching_text": "| Hosted storage | Cloudflare Worker for the interface and private R2 storage for materials |"
+            }
+          ],
+          "linkedin": {
+            "exact_name_status": "not_confirmed",
+            "related_verified_skills": []
+          }
+        }
+      ]
     }
   }
 }

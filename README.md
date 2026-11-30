@@ -46,7 +46,8 @@
 - Supports responsive phone, tablet, and desktop layouts.
 - Includes accessible light and dark themes with saved user preference.
 - Links project titles to their GitHub repositories and star counts to their stargazers pages, in the current tab.
-- Keeps covers static and cards compact, ending with technology tags without a footer divider, date, or GitHub button.
+- Flips cards on click or tap to show a text back with the project summary, focus areas, technology stack, and a GitHub link.
+- Provides keyboard-accessible Read details and Show cover buttons, Escape to return to the front, and reduced-motion support.
 
 ## Technology
 
@@ -78,9 +79,11 @@ Responsive portfolio cards
 
 The site is intentionally build-free. Repository metadata stays current, while presentation details remain curated in the JSON catalog inside [`index.html`](index.html). Card rendering lives in [`portfolio.js`](portfolio.js).
 
-Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, and stack. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
+Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, stack, and focus areas on the back. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
 
-The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, or ordering. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
+The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, ordering, or an open card back. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack; flipping a row expands it to fit the back. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
+
+Click or tap a card outside its links to flip it. The cover is also a native Read details button that supports Enter and Space; Show cover or Escape returns to the front. The inactive face is inert and hidden from assistive technology, and focus moves to the visible face when a keyboard user flips a card. Search and category changes reset cards to their fronts. Both layouts respect reduced-motion preferences.
 
 ## Run locally
 
@@ -123,7 +126,7 @@ Edit the JSON catalog in `index.html`. `coverImage` selects the card image and f
 
 For illustrations with a clean title area, set `titleOverlay` to `true` and supply two `coverTitle` lines. The title is rendered in HTML, white on the first line and teal on the second. Generate artwork without text and reserve the upper third for that heading.
 
-All 19 illustrated covers were created with the built-in image generation tool and optimized to 1440 × 810 WebP files. The [Recruitment Assistant prompt](assets/projects/prompts/recruitment-illustration.txt) and [prompt set for the other 18 covers](assets/projects/prompts/illustrated-covers.json) are retained with their asset paths. The approved Recruitment illustration is the style reference for the set. Original artwork and the legacy SVG generator are retained but are not used for the curated project covers.
+All 20 illustrated covers were created with the built-in image generation tool and optimized to 1440 × 810 WebP files. The [Recruitment Assistant prompt](assets/projects/prompts/recruitment-illustration.txt) and [prompt set for the other 19 covers](assets/projects/prompts/illustrated-covers.json) are retained with their asset paths. The approved Recruitment illustration is the style reference for the set. Original artwork and the legacy SVG generator are retained but are not used for the curated project covers.
 
 ## Deployment
 

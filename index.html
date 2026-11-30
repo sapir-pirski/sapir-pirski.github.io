@@ -1,7 +1,7 @@
 <!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sapir Pirski — AI Engineer</title><meta name="description" content="Projects in LLM systems, GPU infrastructure, RAG, evaluation, and machine learning by Sapir Pirski."><link rel="icon" href="favicon.svg"><link rel="preload" href="assets/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin><script>
 // Apply the saved preference before styles paint; otherwise use the dark palette.
 try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{}
-</script><link rel="stylesheet" href="styles.css?v=36"></head><body>
+</script><link rel="stylesheet" href="styles.css?v=37"></head><body>
 <main id="top">
   <section class="intro" aria-labelledby="intro-title">
     <h1 id="intro-title">AI systems,<br> <span>built to be measured.</span></h1>
@@ -52,6 +52,39 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
 <footer><div class="footer-identity"><img class="avatar" src="assets/github-avatar.png" alt="Sapir Pirski"><span>© 2026 Sapir Pirski</span></div><span class="footer-role">AI Engineer</span><div class="footer-actions"><a href="#top">Back to top ↑</a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Use light theme" title="Use light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2z"/></svg></button></div></footer>
 <script id="project-catalog" type="application/json">
 {
+  "ielts-study-studio": {
+    "title": "IELTS Study Studio",
+    "summary": "Brings IELTS books and recordings into one workspace, with a PDF reader, audio controls, and saved study positions.",
+    "skills": [
+      "JavaScript",
+      "Node.js",
+      "PDF.js",
+      "Cloudflare Workers",
+      "Cloudflare R2"
+    ],
+    "detailImage": "assets/projects/ielts-study-studio.png",
+    "coverTitle": [
+      "IELTS",
+      "Study Studio"
+    ],
+    "stages": [
+      {
+        "icon": "document",
+        "label": "PDF reader"
+      },
+      {
+        "icon": "play",
+        "label": "Listening audio"
+      },
+      {
+        "icon": "check",
+        "label": "Saved progress"
+      }
+    ],
+    "coverImage": "assets/projects/covers/ielts-study-studio-illustrated.webp",
+    "titleOverlay": true,
+    "category": "Apps"
+  },
   "technion-genai-recruitment-assistant": {
     "title": "AI Recruitment Assistant",
     "summary": "Answers job questions from PDFs, chats with candidates, and coordinates interviews through persistent multi-agent workflows.",
@@ -681,5 +714,5 @@ try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme
   }
 }
 </script>
-<script src="portfolio.js?v=13" defer></script>
+<script src="portfolio.js?v=14" defer></script>
 </body></html>

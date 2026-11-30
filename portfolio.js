@@ -75,6 +75,7 @@ function presentationFor(project) {
     skills: curated?.skills || [],
     cover: curated?.coverImage || curated?.detailImage || 'assets/projects/covers/project.svg',
     coverTitle: curated?.titleOverlay ? curated.coverTitle : [],
+    stages: curated?.stages?.map(stage => stage.label) || [],
   };
 }
 
@@ -96,8 +97,8 @@ function normalizedText(value) {
 }
 
 function searchableText(project) {
-  const {title, summary, skills} = presentationFor(project);
-  return normalizedText([title, summary, ...skills].join(' '));
+  const {title, summary, skills, stages} = presentationFor(project);
+  return normalizedText([title, summary, ...skills, ...stages].join(' '));
 }
 
 function updateFilterSelection() {
@@ -120,17 +121,30 @@ function render() {
     button.setAttribute('aria-label', `${button.dataset.filter}, ${count} ${count === 1 ? 'project' : 'projects'}`);
   });
   grid.innerHTML = visible.map((project, index) => {
-    const {title, summary, skills, cover, coverTitle} = presentationFor(project);
-    return `<article class="project-card" data-category="${escapeHtml(project.category)}" aria-labelledby="project-${project.id}">
-      <div class="card-visual">
+    const {title, summary, skills, cover, coverTitle, stages} = presentationFor(project);
+    return `<article class="project-card" data-category="${escapeHtml(project.category)}" data-flipped="false" aria-labelledby="project-${project.id}">
+      <div class="card-inner">
+      <div class="card-front" id="project-front-${project.id}" aria-hidden="false">
+      <button class="card-visual" type="button" data-flip-card aria-label="Read details about ${escapeHtml(title)}" aria-controls="project-back-${project.id}" aria-expanded="false">
         <img src="${escapeHtml(cover)}" alt="" width="1440" height="810" loading="${index < 2 ? 'eager' : 'lazy'}" fetchpriority="${index === 0 ? 'high' : 'auto'}" decoding="async">
-        ${coverTitle.length ? `<div class="cover-heading" aria-hidden="true">${coverTitle.map(line => `<span>${escapeHtml(line)}</span>`).join('')}</div>` : ''}
-      </div>
+        ${coverTitle.length ? `<span class="cover-heading" aria-hidden="true">${coverTitle.map(line => `<span>${escapeHtml(line)}</span>`).join('')}</span>` : ''}
+        <span class="card-flip-hint" aria-hidden="true">Read details</span>
+      </button>
       <div class="card-content">
         <div class="card-meta"><div class="card-meta-labels"><span class="card-category">${escapeHtml(project.category)}</span><span class="repo-language" data-language="${escapeHtml(project.language || '')}" title="Primary repository language reported by GitHub">${escapeHtml(project.language || 'Not reported')}</span></div>${starCount(project, title)}</div>
         <h3 id="project-${project.id}"><a href="${escapeHtml(project.html_url)}">${escapeHtml(title)}</a></h3>
         <p class="card-summary">${escapeHtml(summary)}</p>
         ${technologyStack(skills)}
+      </div>
+      </div>
+      <div class="card-back" id="project-back-${project.id}" aria-hidden="true" inert>
+        <div class="card-back-heading"><span class="card-category">${escapeHtml(project.category)}</span><button class="card-return" type="button" data-flip-card aria-label="Show ${escapeHtml(title)} cover" aria-controls="project-front-${project.id}">Show cover</button></div>
+        <h3>${escapeHtml(title)}</h3>
+        <p class="card-summary">${escapeHtml(summary)}</p>
+        ${stages.length ? `<div class="card-detail-section"><h4>Project focus</h4><ul class="card-focus">${stages.map(stage => `<li>${escapeHtml(stage)}</li>`).join('')}</ul></div>` : ''}
+        ${skills.length ? `<div class="card-detail-section"><h4>Technologies</h4>${technologyStack(skills)}</div>` : ''}
+        <div class="card-back-actions"><a class="card-repository" href="${escapeHtml(project.html_url)}">View on GitHub</a></div>
+      </div>
       </div>
     </article>`;
   }).join('');
@@ -139,6 +153,36 @@ function render() {
   const message = `${visible.length} of ${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`;
   if (resultCount.textContent !== message) resultCount.textContent = message;
 }
+
+function setCardFlipped(card, flipped) {
+  const front = card.querySelector('.card-front');
+  const back = card.querySelector('.card-back');
+  const moveFocus = card.contains(document.activeElement);
+  card.dataset.flipped = String(flipped);
+  front.inert = flipped;
+  back.inert = !flipped;
+  front.setAttribute('aria-hidden', String(flipped));
+  back.setAttribute('aria-hidden', String(!flipped));
+  front.querySelector('[data-flip-card]').setAttribute('aria-expanded', String(flipped));
+  if (moveFocus) (flipped ? back : front).querySelector('[data-flip-card]').focus({preventScroll:true});
+}
+
+grid.addEventListener('click', event => {
+  const card = event.target.closest('.project-card');
+  if (!card) return;
+  const trigger = event.target.closest('[data-flip-card]');
+  if (!trigger && event.target.closest('a, button, input, textarea, select, [contenteditable]')) return;
+  if (!trigger && document.getSelection?.()?.toString()) return;
+  setCardFlipped(card, card.dataset.flipped !== 'true');
+});
+
+grid.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const card = event.target.closest('.project-card');
+  if (card?.dataset.flipped !== 'true') return;
+  event.preventDefault();
+  setCardFlipped(card, false);
+});
 
 filterButtons.forEach(button => {
   button.addEventListener('click', () => {
