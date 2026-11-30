@@ -143,7 +143,6 @@ function render() {
         <h3>${escapeHtml(title)}</h3>
         <p class="card-summary">${escapeHtml(summary)}</p>
         ${stages.length ? `<div class="card-detail-section"><h4>Project focus</h4><ul class="card-focus">${stages.map(stage => `<li>${escapeHtml(stage)}</li>`).join('')}</ul></div>` : ''}
-        ${skills.length ? `<div class="card-detail-section"><h4>Technologies</h4>${technologyStack(skills)}</div>` : ''}
         <div class="card-back-actions"><a class="card-repository" href="${escapeHtml(project.html_url)}">View on GitHub</a></div>
       </div>
       </div>
