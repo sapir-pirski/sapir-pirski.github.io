@@ -22,9 +22,20 @@ try {
 } catch {}
 
 function syncProjectView() {
+  if (projectView === 'compact' && flippedCard) setCardFlipped(flippedCard, false);
   grid.dataset.view = projectView;
+  syncCardCovers();
   viewButtons.forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.view === projectView));
+  });
+}
+function syncCardCovers() {
+  const compact = projectView === 'compact';
+  grid.querySelectorAll('[data-flip-card]').forEach(cover => {
+    cover.disabled = compact;
+    cover.tabIndex = compact ? -1 : 0;
+    cover.setAttribute('aria-hidden', String(compact));
+    cover.title = compact ? '' : 'Show details';
   });
 }
 syncProjectView();
@@ -152,6 +163,7 @@ function render() {
       </div>
     </article>`;
   }).join('');
+  syncCardCovers();
   empty.hidden = visible.length > 0;
   empty.textContent = projects.length ? 'No projects match. Try another search or category.' : 'No public projects to show yet.';
   const message = `${visible.length} of ${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`;
@@ -159,6 +171,7 @@ function render() {
 }
 
 function setCardFlipped(card, flipped) {
+  if (flipped && projectView !== 'grid') return;
   const moveFocus = card.contains(document.activeElement) || (flipped && flippedCard?.contains(document.activeElement));
   if (flipped && flippedCard && flippedCard !== card) setCardFlipped(flippedCard, false);
   const front = card.querySelector('.card-front');
@@ -175,6 +188,7 @@ function setCardFlipped(card, flipped) {
 }
 
 grid.addEventListener('click', event => {
+  if (projectView !== 'grid') return;
   const card = event.target.closest('.project-card');
   if (!card) return;
   const trigger = event.target.closest('[data-flip-card]');

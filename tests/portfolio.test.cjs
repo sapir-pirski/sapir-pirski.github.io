@@ -47,6 +47,11 @@ async function load(data = repositories, ok = true, options = {}) {
   const elements = Object.fromEntries(selectors.map(selector => [selector, element()]));
   elements['#project-catalog'] = {textContent:JSON.stringify(options.catalog || catalog)};
   elements['#project-grid'].innerHTML = '<p>Loading projects from GitHub…</p>';
+  elements['#project-grid'].coverButtons = [];
+  elements['#project-grid'].querySelectorAll = selector => {
+    assert.equal(selector, '[data-flip-card]');
+    return elements['#project-grid'].coverButtons;
+  };
   elements['#empty'].hidden = true;
   const buttons = categories.map(category => {
     const button = element();
@@ -114,6 +119,7 @@ function cardFixture(app) {
   const coverButton = element();
   const backBody = element();
   const link = element();
+  app.grid.coverButtons.push(coverButton);
   card.dataset.flipped = 'false';
   front.inert = false;
   back.inert = true;
@@ -394,7 +400,7 @@ test('repository links and text selection do not flip cards; explicit controls s
   assert.equal(card.dataset.flipped, 'true');
 });
 
-test('opening another card closes the previous one and transfers focus in either view', async () => {
+test('opening another grid card closes the previous one and transfers focus', async () => {
   const app = await load();
   const first = cardFixture(app);
   const second = cardFixture(app);
@@ -413,7 +419,6 @@ test('opening another card closes the previous one and transfers focus in either
   assert.equal(second.back.inert, false);
   assert.equal(app.context.document.activeElement, second.backBody);
 
-  app.selectView('compact');
   first.click(first.front);
   assert.equal(first.card.dataset.flipped, 'true');
   assert.equal(second.card.dataset.flipped, 'false');
@@ -448,13 +453,12 @@ test('search and category changes release the old open card before replacing the
   }
 });
 
-test('Escape returns to the cover and view switching preserves each card flip state', async () => {
+test('Escape returns to the cover in grid view', async () => {
   const app = await load();
   const first = cardFixture(app);
   const second = cardFixture(app);
   first.coverButton.focus();
   first.click(first.coverButton);
-  app.selectView('compact');
   assert.equal(first.card.dataset.flipped, 'true');
   assert.equal(second.card.dataset.flipped, 'false');
   const key = {target:first.backBody, key:'Escape', preventDefault() { this.prevented = true; }};
@@ -467,6 +471,46 @@ test('Escape returns to the cover and view switching preserves each card flip st
   assert.equal(key.prevented, false);
   app.selectView('grid');
   assert.equal(app.grid.dataset.view, 'grid');
+});
+
+test('compact closes an open card, disables covers and ignores row clicks until returning to grid', async () => {
+  const app = await load();
+  const first = cardFixture(app);
+  const second = cardFixture(app);
+  first.coverButton.focus();
+  first.click(first.coverButton);
+  app.selectView('compact');
+  assert.equal(first.card.dataset.flipped, 'false');
+  assert.equal(first.front.inert, false);
+  assert.equal(first.back.inert, true);
+  assert.equal(app.context.document.activeElement, first.coverButton);
+  for (const item of [first, second]) {
+    assert.equal(item.coverButton.disabled, true);
+    assert.equal(item.coverButton.tabIndex, -1);
+    assert.equal(item.coverButton.attributes['aria-hidden'], 'true');
+    assert.equal(item.coverButton.title, '');
+    for (const target of [item.card, item.front, item.coverButton, item.link]) item.click(target);
+    assert.equal(item.card.dataset.flipped, 'false');
+  }
+  app.selectView('grid');
+  assert.equal(first.card.dataset.flipped, 'false');
+  assert.equal(first.coverButton.disabled, false);
+  assert.equal(first.coverButton.tabIndex, 0);
+  assert.equal(first.coverButton.attributes['aria-hidden'], 'false');
+  assert.equal(first.coverButton.title, 'Show details');
+  first.click(first.coverButton);
+  assert.equal(first.card.dataset.flipped, 'true');
+});
+
+test('a saved compact preference prevents flipping on the initial load and after filtering', async () => {
+  const app = await load(repositories, true, {storage:new Map([['portfolio-view', 'compact']])});
+  for (const filter of [() => {}, () => app.search('Recruitment'), () => app.select('Apps')]) {
+    filter();
+    const item = cardFixture(app);
+    item.click();
+    item.click(item.coverButton);
+    assert.equal(item.card.dataset.flipped, 'false');
+  }
 });
 
 test('IELTS participates in sorting, filtering and flip content without changing existing projects', async () => {

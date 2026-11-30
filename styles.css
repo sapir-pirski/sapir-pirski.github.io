@@ -161,8 +161,11 @@ html[data-theme=light] .project-card,html[data-theme=light] .filters button{--ca
 .skill-list li{border:0;border-radius:999px;background:var(--raised);color:var(--muted);padding:5px 9px;font:500 .75rem/1.4 var(--font-sans);white-space:normal;overflow-wrap:anywhere;max-width:100%}
 .project-card:hover .skill-list li{background:rgba(var(--category-rgb),.1);color:var(--ink)}
 .project-grid[data-view=compact]{grid-template-columns:minmax(0,1fr);gap:12px}
+.project-grid[data-view=compact] .project-card,.project-grid[data-view=compact] .card-visual{cursor:default}
+.project-grid[data-view=compact] .project-card:hover{transform:none;box-shadow:none}
+.project-grid[data-view=compact] .card-inner{transition:none}
 .project-grid[data-view=compact] .card-front{display:grid;grid-template-columns:160px minmax(0,1fr) auto;grid-template-areas:"cover title meta" "cover summary summary" "cover stack stack";align-items:start;gap:8px 20px;padding:16px}
-.project-grid[data-view=compact] .card-back{padding:16px}
+.project-grid[data-view=compact] .card-back{display:none}
 .project-grid[data-view=compact] .card-visual{grid-area:cover;align-self:center;width:160px;min-height:44px;aspect-ratio:40/17;border-radius:7px}
 .project-grid[data-view=compact] .card-visual img{object-position:center bottom}
 .project-grid[data-view=compact] .card-visual::after{background:linear-gradient(0deg,rgba(var(--category-rgb),.18),transparent 80%)}
