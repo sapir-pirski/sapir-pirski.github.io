@@ -1,0 +1,1412 @@
+{
+  "reviewed_on": "2026-11-30",
+  "policy": "Recruiter copy is derived from public project READMEs. Metrics retain workload, sample-size and prototype scope; tests, benchmark accuracy, HTTP success and business outcomes are distinct evidence. No individual ownership, production readiness or unmeasured impact is inferred.",
+  "projects": {
+    "ielts-study-studio": {
+      "repository": "https://github.com/sapir-pirski/ielts-study-studio",
+      "readme_url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md",
+      "readme_sha256": "53b2942f05d9b0776aec6455165caf932b9e0c625dbcbca11fb5abbfd9bae0c3",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L1-L12",
+            "line_start": 1,
+            "line_end": 12
+          },
+          {
+            "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L120-L131",
+            "line_start": 120,
+            "line_end": 131
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L124-L135",
+              "line_start": 124,
+              "line_end": 135
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L122-L133",
+              "line_start": 122,
+              "line_end": 133
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L19-L30",
+              "line_start": 19,
+              "line_end": 30
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L124-L135",
+              "line_start": 124,
+              "line_end": 135
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ielts-study-studio/blob/main/README.md#L120-L131",
+              "line_start": 120,
+              "line_end": 131
+            }
+          ]
+        ]
+      }
+    },
+    "technion-genai-recruitment-assistant": {
+      "repository": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant",
+      "readme_url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md",
+      "readme_sha256": "f73625d069da150604fa8725fc5cfdefe4ef75868ab06790cea2dccf4558e4b6",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L45-L56",
+            "line_start": 45,
+            "line_end": 56
+          },
+          {
+            "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L279-L290",
+            "line_start": 279,
+            "line_end": 290
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L281-L292",
+              "line_start": 281,
+              "line_end": 292
+            },
+            {
+              "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L335-L346",
+              "line_start": 335,
+              "line_end": 346
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L344-L355",
+              "line_start": 344,
+              "line_end": 355
+            },
+            {
+              "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L357-L368",
+              "line_start": 357,
+              "line_end": 368
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L519-L530",
+              "line_start": 519,
+              "line_end": 530
+            },
+            {
+              "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L531-L542",
+              "line_start": 531,
+              "line_end": 542
+            },
+            {
+              "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L323-L334",
+              "line_start": 323,
+              "line_end": 334
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L603-L614",
+            "line_start": 603,
+            "line_end": 614
+          },
+          {
+            "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L612-L623",
+            "line_start": 612,
+            "line_end": 623
+          },
+          {
+            "url": "https://github.com/sapir-pirski/technion-genai-recruitment-assistant/blob/main/README.md#L493-L504",
+            "line_start": 493,
+            "line_end": 504
+          }
+        ]
+      }
+    },
+    "skipper-30-quiz": {
+      "repository": "https://github.com/sapir-pirski/skipper-30-quiz",
+      "readme_url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md",
+      "readme_sha256": "eefaae52553178094b31df8a8171ab4f469b69952e5d6f1da5911837a68c47f8",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md#L24-L35",
+            "line_start": 24,
+            "line_end": 35
+          },
+          {
+            "url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md#L30-L41",
+            "line_start": 30,
+            "line_end": 41
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md#L41-L52",
+              "line_start": 41,
+              "line_end": 52
+            },
+            {
+              "url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md#L26-L37",
+              "line_start": 26,
+              "line_end": 37
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md#L38-L49",
+              "line_start": 38,
+              "line_end": 49
+            },
+            {
+              "url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md#L44-L55",
+              "line_start": 44,
+              "line_end": 55
+            },
+            {
+              "url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md#L46-L57",
+              "line_start": 46,
+              "line_end": 57
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md#L48-L59",
+              "line_start": 48,
+              "line_end": 59
+            },
+            {
+              "url": "https://github.com/sapir-pirski/skipper-30-quiz/blob/main/README.md#L40-L51",
+              "line_start": 40,
+              "line_end": 51
+            }
+          ]
+        ]
+      }
+    },
+    "fate-solana-games": {
+      "repository": "https://github.com/sapir-pirski/fate-solana-games",
+      "readme_url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md",
+      "readme_sha256": "70a6c9a7b5d246a1c35d8f7bccdc839b020a99ab4bdddf1cf07b22e56a436f6b",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md#L6-L17",
+            "line_start": 6,
+            "line_end": 17
+          },
+          {
+            "url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md#L53-L64",
+            "line_start": 53,
+            "line_end": 64
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md#L44-L55",
+              "line_start": 44,
+              "line_end": 55
+            },
+            {
+              "url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md#L45-L56",
+              "line_start": 45,
+              "line_end": 56
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md#L331-L342",
+              "line_start": 331,
+              "line_end": 342
+            },
+            {
+              "url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md#L170-L181",
+              "line_start": 170,
+              "line_end": 181
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md#L254-L265",
+              "line_start": 254,
+              "line_end": 265
+            },
+            {
+              "url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md#L257-L268",
+              "line_start": 257,
+              "line_end": 268
+            },
+            {
+              "url": "https://github.com/sapir-pirski/fate-solana-games/blob/main/README.md#L259-L270",
+              "line_start": 259,
+              "line_end": 270
+            }
+          ]
+        ]
+      }
+    },
+    "sea-gal-tavily-intelligence": {
+      "repository": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence",
+      "readme_url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md",
+      "readme_sha256": "8ed7fedea5c22e2279d0fa55741a23f4be685b906c1c21507b9f6b6b1c448912",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L19-L30",
+            "line_start": 19,
+            "line_end": 30
+          },
+          {
+            "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L49-L60",
+            "line_start": 49,
+            "line_end": 60
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L90-L101",
+              "line_start": 90,
+              "line_end": 101
+            },
+            {
+              "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L91-L102",
+              "line_start": 91,
+              "line_end": 102
+            },
+            {
+              "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L28-L39",
+              "line_start": 28,
+              "line_end": 39
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L93-L104",
+              "line_start": 93,
+              "line_end": 104
+            },
+            {
+              "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L94-L105",
+              "line_start": 94,
+              "line_end": 105
+            },
+            {
+              "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L92-L103",
+              "line_start": 92,
+              "line_end": 103
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L31-L42",
+              "line_start": 31,
+              "line_end": 42
+            },
+            {
+              "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L97-L108",
+              "line_start": 97,
+              "line_end": 108
+            },
+            {
+              "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L68-L79",
+              "line_start": 68,
+              "line_end": 79
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L112-L123",
+            "line_start": 112,
+            "line_end": 123
+          },
+          {
+            "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L114-L125",
+            "line_start": 114,
+            "line_end": 125
+          },
+          {
+            "url": "https://github.com/sapir-pirski/sea-gal-tavily-intelligence/blob/main/README.md#L58-L69",
+            "line_start": 58,
+            "line_end": 69
+          }
+        ]
+      }
+    },
+    "h100-fp8-quantization-benchmark": {
+      "repository": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark",
+      "readme_url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md",
+      "readme_sha256": "a1f2636e68215e31e4129dc6e96dc7e35bb20de0b388e8df27c7a5ade01a54e9",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L17-L28",
+            "line_start": 17,
+            "line_end": 28
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L19-L30",
+              "line_start": 19,
+              "line_end": 30
+            },
+            {
+              "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L49-L60",
+              "line_start": 49,
+              "line_end": 60
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L137-L148",
+              "line_start": 137,
+              "line_end": 148
+            },
+            {
+              "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L26-L37",
+              "line_start": 26,
+              "line_end": 37
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L88-L99",
+              "line_start": 88,
+              "line_end": 99
+            },
+            {
+              "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L106-L117",
+              "line_start": 106,
+              "line_end": 117
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L26-L37",
+            "line_start": 26,
+            "line_end": 37
+          },
+          {
+            "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L31-L42",
+            "line_start": 31,
+            "line_end": 42
+          },
+          {
+            "url": "https://github.com/sapir-pirski/h100-fp8-quantization-benchmark/blob/main/README.md#L42-L53",
+            "line_start": 42,
+            "line_end": 53
+          }
+        ]
+      }
+    },
+    "gpt2-large-ddp-nebius": {
+      "repository": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius",
+      "readme_url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md",
+      "readme_sha256": "e5cc50efb32f3f6f4f43edd6fa460217405350013103b720cac48a3d33d4d676",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L14-L25",
+            "line_start": 14,
+            "line_end": 25
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L109-L120",
+              "line_start": 109,
+              "line_end": 120
+            },
+            {
+              "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L35-L46",
+              "line_start": 35,
+              "line_end": 46
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L36-L47",
+              "line_start": 36,
+              "line_end": 47
+            },
+            {
+              "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L39-L50",
+              "line_start": 39,
+              "line_end": 50
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L79-L90",
+              "line_start": 79,
+              "line_end": 90
+            },
+            {
+              "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L92-L103",
+              "line_start": 92,
+              "line_end": 103
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L16-L27",
+            "line_start": 16,
+            "line_end": 27
+          },
+          {
+            "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L26-L37",
+            "line_start": 26,
+            "line_end": 37
+          },
+          {
+            "url": "https://github.com/sapir-pirski/gpt2-large-ddp-nebius/blob/main/README.md#L27-L38",
+            "line_start": 27,
+            "line_end": 38
+          }
+        ]
+      }
+    },
+    "nebius-serverless-genomic-triage": {
+      "repository": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage",
+      "readme_url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md",
+      "readme_sha256": "28937b73285124ad8f67da0a59a441838279d6b41ede7ca0a6e26c47e6bbe8c1",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L9-L20",
+            "line_start": 9,
+            "line_end": 20
+          },
+          {
+            "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L27-L38",
+            "line_start": 27,
+            "line_end": 38
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L124-L135",
+              "line_start": 124,
+              "line_end": 135
+            },
+            {
+              "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L203-L214",
+              "line_start": 203,
+              "line_end": 214
+            },
+            {
+              "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L205-L216",
+              "line_start": 205,
+              "line_end": 216
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L261-L272",
+              "line_start": 261,
+              "line_end": 272
+            },
+            {
+              "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L266-L277",
+              "line_start": 266,
+              "line_end": 277
+            },
+            {
+              "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L267-L278",
+              "line_start": 267,
+              "line_end": 278
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L382-L393",
+              "line_start": 382,
+              "line_end": 393
+            },
+            {
+              "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L344-L355",
+              "line_start": 344,
+              "line_end": 355
+            },
+            {
+              "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L272-L283",
+              "line_start": 272,
+              "line_end": 283
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L61-L72",
+            "line_start": 61,
+            "line_end": 72
+          },
+          {
+            "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L64-L75",
+            "line_start": 64,
+            "line_end": 75
+          },
+          {
+            "url": "https://github.com/sapir-pirski/nebius-serverless-genomic-triage/blob/main/README.md#L71-L82",
+            "line_start": 71,
+            "line_end": 82
+          }
+        ]
+      }
+    },
+    "ppo-glassbox-llm": {
+      "repository": "https://github.com/sapir-pirski/ppo-glassbox-llm",
+      "readme_url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md",
+      "readme_sha256": "ce750e7541e0300c449ee7166a1415c8a70bf2c0c960e951cfccc3e7173db282",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md#L7-L18",
+            "line_start": 7,
+            "line_end": 18
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md#L31-L42",
+              "line_start": 31,
+              "line_end": 42
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md#L32-L43",
+              "line_start": 32,
+              "line_end": 43
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md#L33-L44",
+              "line_start": 33,
+              "line_end": 44
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md#L35-L46",
+              "line_start": 35,
+              "line_end": 46
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md#L36-L47",
+              "line_start": 36,
+              "line_end": 47
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md#L34-L45",
+              "line_start": 34,
+              "line_end": 45
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md#L110-L121",
+              "line_start": 110,
+              "line_end": 121
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ppo-glassbox-llm/blob/main/README.md#L119-L130",
+              "line_start": 119,
+              "line_end": 130
+            }
+          ]
+        ]
+      }
+    },
+    "bank-assistant": {
+      "repository": "https://github.com/sapir-pirski/bank-assistant",
+      "readme_url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md",
+      "readme_sha256": "f97fee24f02af2d0aba9bbc61566882b03cbb8853948b420f1cd99cdc707d234",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L8-L19",
+            "line_start": 8,
+            "line_end": 19
+          },
+          {
+            "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L10-L21",
+            "line_start": 10,
+            "line_end": 21
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L145-L156",
+              "line_start": 145,
+              "line_end": 156
+            },
+            {
+              "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L143-L154",
+              "line_start": 143,
+              "line_end": 154
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L174-L185",
+              "line_start": 174,
+              "line_end": 185
+            },
+            {
+              "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L221-L232",
+              "line_start": 221,
+              "line_end": 232
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L219-L230",
+              "line_start": 219,
+              "line_end": 230
+            },
+            {
+              "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L223-L234",
+              "line_start": 223,
+              "line_end": 234
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L274-L285",
+            "line_start": 274,
+            "line_end": 285
+          },
+          {
+            "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L294-L305",
+            "line_start": 294,
+            "line_end": 305
+          },
+          {
+            "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L308-L319",
+            "line_start": 308,
+            "line_end": 319
+          },
+          {
+            "url": "https://github.com/sapir-pirski/bank-assistant/blob/main/README.md#L312-L323",
+            "line_start": 312,
+            "line_end": 323
+          }
+        ]
+      }
+    },
+    "coding-agent-eval-pipeline": {
+      "repository": "https://github.com/sapir-pirski/coding-agent-eval-pipeline",
+      "readme_url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md",
+      "readme_sha256": "b44d8de0b8637a8c2b93598b474e1067afa7f3d67cc58552533b2a131d3eda92",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L9-L20",
+            "line_start": 9,
+            "line_end": 20
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L74-L85",
+              "line_start": 74,
+              "line_end": 85
+            },
+            {
+              "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L87-L98",
+              "line_start": 87,
+              "line_end": 98
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L19-L30",
+              "line_start": 19,
+              "line_end": 30
+            },
+            {
+              "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L103-L114",
+              "line_start": 103,
+              "line_end": 114
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L20-L31",
+              "line_start": 20,
+              "line_end": 31
+            },
+            {
+              "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L136-L147",
+              "line_start": 136,
+              "line_end": 147
+            },
+            {
+              "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L154-L165",
+              "line_start": 154,
+              "line_end": 165
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L181-L192",
+            "line_start": 181,
+            "line_end": 192
+          },
+          {
+            "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L192-L203",
+            "line_start": 192,
+            "line_end": 203
+          },
+          {
+            "url": "https://github.com/sapir-pirski/coding-agent-eval-pipeline/blob/main/README.md#L193-L204",
+            "line_start": 193,
+            "line_end": 204
+          }
+        ]
+      }
+    },
+    "financebench-rag-evaluation": {
+      "repository": "https://github.com/sapir-pirski/financebench-rag-evaluation",
+      "readme_url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md",
+      "readme_sha256": "24d0b2d3eb1b5332fc0d78a62d4b7f7820247542ec30247d53c423a8d1b4d02d",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L7-L18",
+            "line_start": 7,
+            "line_end": 18
+          },
+          {
+            "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L64-L75",
+            "line_start": 64,
+            "line_end": 75
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L54-L65",
+              "line_start": 54,
+              "line_end": 65
+            },
+            {
+              "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L9-L20",
+              "line_start": 9,
+              "line_end": 20
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L44-L55",
+              "line_start": 44,
+              "line_end": 55
+            },
+            {
+              "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L45-L56",
+              "line_start": 45,
+              "line_end": 56
+            },
+            {
+              "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L66-L77",
+              "line_start": 66,
+              "line_end": 77
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L66-L77",
+              "line_start": 66,
+              "line_end": 77
+            },
+            {
+              "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L293-L304",
+              "line_start": 293,
+              "line_end": 304
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L53-L64",
+            "line_start": 53,
+            "line_end": 64
+          },
+          {
+            "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L61-L72",
+            "line_start": 61,
+            "line_end": 72
+          },
+          {
+            "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L62-L73",
+            "line_start": 62,
+            "line_end": 73
+          },
+          {
+            "url": "https://github.com/sapir-pirski/financebench-rag-evaluation/blob/main/README.md#L305-L316",
+            "line_start": 305,
+            "line_end": 316
+          }
+        ]
+      }
+    },
+    "h100-text-to-sql-observability": {
+      "repository": "https://github.com/sapir-pirski/h100-text-to-sql-observability",
+      "readme_url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md",
+      "readme_sha256": "2d1a5277d60b6d08f1b4ef2278114be5ce84a3a4da294289a8ba74bca652a61a",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L1-L12",
+            "line_start": 1,
+            "line_end": 12
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L222-L233",
+              "line_start": 222,
+              "line_end": 233
+            },
+            {
+              "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L183-L194",
+              "line_start": 183,
+              "line_end": 194
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L231-L242",
+              "line_start": 231,
+              "line_end": 242
+            },
+            {
+              "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L196-L207",
+              "line_start": 196,
+              "line_end": 207
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L244-L255",
+              "line_start": 244,
+              "line_end": 255
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L23-L34",
+            "line_start": 23,
+            "line_end": 34
+          },
+          {
+            "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L24-L35",
+            "line_start": 24,
+            "line_end": 35
+          },
+          {
+            "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L282-L293",
+            "line_start": 282,
+            "line_end": 293
+          },
+          {
+            "url": "https://github.com/sapir-pirski/h100-text-to-sql-observability/blob/main/README.md#L283-L294",
+            "line_start": 283,
+            "line_end": 294
+          }
+        ]
+      }
+    },
+    "gpu-inference-roofline-cuda-graphs": {
+      "repository": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs",
+      "readme_url": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs/blob/main/README.md",
+      "readme_sha256": "a5111820f80d5dec7e57d79cbb52bfe1b5a0178be83993dae4822c59e04f1198",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs/blob/main/README.md#L7-L18",
+            "line_start": 7,
+            "line_end": 18
+          },
+          {
+            "url": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs/blob/main/README.md#L11-L22",
+            "line_start": 11,
+            "line_end": 22
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs/blob/main/README.md#L38-L49",
+              "line_start": 38,
+              "line_end": 49
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs/blob/main/README.md#L39-L50",
+              "line_start": 39,
+              "line_end": 50
+            },
+            {
+              "url": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs/blob/main/README.md#L117-L128",
+              "line_start": 117,
+              "line_end": 128
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs/blob/main/README.md#L40-L51",
+              "line_start": 40,
+              "line_end": 51
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs/blob/main/README.md#L31-L42",
+            "line_start": 31,
+            "line_end": 42
+          },
+          {
+            "url": "https://github.com/sapir-pirski/gpu-inference-roofline-cuda-graphs/blob/main/README.md#L32-L43",
+            "line_start": 32,
+            "line_end": 43
+          }
+        ]
+      }
+    },
+    "multimodal-vision-language": {
+      "repository": "https://github.com/sapir-pirski/multimodal-vision-language",
+      "readme_url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md",
+      "readme_sha256": "3402549ae3fcf3d269db910b0b7ec2326c1dea367393874be18451b130163a66",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L1-L12",
+            "line_start": 1,
+            "line_end": 12
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L15-L26",
+              "line_start": 15,
+              "line_end": 26
+            },
+            {
+              "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L16-L27",
+              "line_start": 16,
+              "line_end": 27
+            },
+            {
+              "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L9-L20",
+              "line_start": 9,
+              "line_end": 20
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L17-L28",
+              "line_start": 17,
+              "line_end": 28
+            },
+            {
+              "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L47-L58",
+              "line_start": 47,
+              "line_end": 58
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L48-L59",
+              "line_start": 48,
+              "line_end": 59
+            },
+            {
+              "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L255-L266",
+              "line_start": 255,
+              "line_end": 266
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L129-L140",
+            "line_start": 129,
+            "line_end": 140
+          },
+          {
+            "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L132-L143",
+            "line_start": 132,
+            "line_end": 143
+          },
+          {
+            "url": "https://github.com/sapir-pirski/multimodal-vision-language/blob/main/README.md#L41-L52",
+            "line_start": 41,
+            "line_end": 52
+          }
+        ]
+      }
+    },
+    "distributed-gpu-ddp-training": {
+      "repository": "https://github.com/sapir-pirski/distributed-gpu-ddp-training",
+      "readme_url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md",
+      "readme_sha256": "d7f8a0b968586d646121dea671984a43d742d68aff670941f8d3d07015ed151a",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L5-L16",
+            "line_start": 5,
+            "line_end": 16
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L64-L75",
+              "line_start": 64,
+              "line_end": 75
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L7-L18",
+              "line_start": 7,
+              "line_end": 18
+            },
+            {
+              "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L72-L83",
+              "line_start": 72,
+              "line_end": 83
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L188-L199",
+              "line_start": 188,
+              "line_end": 199
+            },
+            {
+              "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L45-L56",
+              "line_start": 45,
+              "line_end": 56
+            },
+            {
+              "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L34-L45",
+              "line_start": 34,
+              "line_end": 45
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L7-L18",
+            "line_start": 7,
+            "line_end": 18
+          },
+          {
+            "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L108-L119",
+            "line_start": 108,
+            "line_end": 119
+          },
+          {
+            "url": "https://github.com/sapir-pirski/distributed-gpu-ddp-training/blob/main/README.md#L89-L100",
+            "line_start": 89,
+            "line_end": 100
+          }
+        ]
+      }
+    },
+    "customer-service-agent": {
+      "repository": "https://github.com/sapir-pirski/customer-service-agent",
+      "readme_url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md",
+      "readme_sha256": "12e262c7e977998a1d3af0edf448714d496965202069f20c1554a7cc5c064b73",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L11-L22",
+            "line_start": 11,
+            "line_end": 22
+          },
+          {
+            "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L201-L212",
+            "line_start": 201,
+            "line_end": 212
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L235-L246",
+              "line_start": 235,
+              "line_end": 246
+            },
+            {
+              "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L248-L259",
+              "line_start": 248,
+              "line_end": 259
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L279-L290",
+              "line_start": 279,
+              "line_end": 290
+            },
+            {
+              "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L285-L296",
+              "line_start": 285,
+              "line_end": 296
+            },
+            {
+              "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L317-L328",
+              "line_start": 317,
+              "line_end": 328
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L254-L265",
+              "line_start": 254,
+              "line_end": 265
+            },
+            {
+              "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L398-L409",
+              "line_start": 398,
+              "line_end": 409
+            },
+            {
+              "url": "https://github.com/sapir-pirski/customer-service-agent/blob/main/README.md#L432-L443",
+              "line_start": 432,
+              "line_end": 443
+            }
+          ]
+        ]
+      }
+    },
+    "pytorch-optimization-project": {
+      "repository": "https://github.com/sapir-pirski/pytorch-optimization-project",
+      "readme_url": "https://github.com/sapir-pirski/pytorch-optimization-project/blob/main/README.md",
+      "readme_sha256": "aa53a8b7ff68c4bd803993591f9620ead2bf20f840c5daf726195cc55f582dd2",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/pytorch-optimization-project/blob/main/README.md#L14-L25",
+            "line_start": 14,
+            "line_end": 25
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/pytorch-optimization-project/blob/main/README.md#L18-L29",
+              "line_start": 18,
+              "line_end": 29
+            },
+            {
+              "url": "https://github.com/sapir-pirski/pytorch-optimization-project/blob/main/README.md#L41-L52",
+              "line_start": 41,
+              "line_end": 52
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/pytorch-optimization-project/blob/main/README.md#L24-L35",
+              "line_start": 24,
+              "line_end": 35
+            },
+            {
+              "url": "https://github.com/sapir-pirski/pytorch-optimization-project/blob/main/README.md#L24-L35",
+              "line_start": 24,
+              "line_end": 35
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/pytorch-optimization-project/blob/main/README.md#L28-L39",
+              "line_start": 28,
+              "line_end": 39
+            },
+            {
+              "url": "https://github.com/sapir-pirski/pytorch-optimization-project/blob/main/README.md#L99-L110",
+              "line_start": 99,
+              "line_end": 110
+            }
+          ]
+        ]
+      }
+    },
+    "ai-powered-repository-summarizer-api": {
+      "repository": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api",
+      "readme_url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md",
+      "readme_sha256": "f74eb5f6a3c010f362e9694704a6428fb01ffcaa2c33876282b3bcbf24752ef7",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md#L12-L23",
+            "line_start": 12,
+            "line_end": 23
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md#L146-L157",
+              "line_start": 146,
+              "line_end": 157
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md#L148-L159",
+              "line_start": 148,
+              "line_end": 159
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md#L150-L161",
+              "line_start": 150,
+              "line_end": 161
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md#L189-L200",
+              "line_start": 189,
+              "line_end": 200
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md#L152-L163",
+              "line_start": 152,
+              "line_end": 163
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md#L187-L198",
+              "line_start": 187,
+              "line_end": 198
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md#L80-L91",
+              "line_start": 80,
+              "line_end": 91
+            },
+            {
+              "url": "https://github.com/sapir-pirski/ai-powered-repository-summarizer-api/blob/main/README.md#L190-L200",
+              "line_start": 190,
+              "line_end": 200
+            }
+          ]
+        ]
+      }
+    },
+    "from-finetuning-to-attention-inside-llms": {
+      "repository": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms",
+      "readme_url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md",
+      "readme_sha256": "acb97a251a5ee650f16ce585e37a53e59c95c04d8f64295e9eb8d433b2afb990",
+      "claims": {
+        "overview": [
+          {
+            "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L7-L18",
+            "line_start": 7,
+            "line_end": 18
+          }
+        ],
+        "highlights": [
+          [
+            {
+              "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L22-L33",
+              "line_start": 22,
+              "line_end": 33
+            },
+            {
+              "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L23-L34",
+              "line_start": 23,
+              "line_end": 34
+            },
+            {
+              "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L46-L57",
+              "line_start": 46,
+              "line_end": 57
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L28-L39",
+              "line_start": 28,
+              "line_end": 39
+            },
+            {
+              "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L41-L52",
+              "line_start": 41,
+              "line_end": 52
+            },
+            {
+              "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L40-L51",
+              "line_start": 40,
+              "line_end": 51
+            }
+          ],
+          [
+            {
+              "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L10-L21",
+              "line_start": 10,
+              "line_end": 21
+            },
+            {
+              "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L48-L59",
+              "line_start": 48,
+              "line_end": 59
+            }
+          ]
+        ],
+        "result": [
+          {
+            "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L33-L44",
+            "line_start": 33,
+            "line_end": 44
+          },
+          {
+            "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L34-L45",
+            "line_start": 34,
+            "line_end": 45
+          },
+          {
+            "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L29-L40",
+            "line_start": 29,
+            "line_end": 40
+          },
+          {
+            "url": "https://github.com/sapir-pirski/from-finetuning-to-attention-inside-llms/blob/main/README.md#L40-L51",
+            "line_start": 40,
+            "line_end": 51
+          }
+        ]
+      }
+    }
+  }
+}

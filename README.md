@@ -46,7 +46,7 @@
 - Supports responsive phone, tablet, and desktop layouts.
 - Includes accessible light and dark themes with saved user preference.
 - Links project titles to their GitHub repositories and star counts to their stargazers pages, in the current tab.
-- Flips cards on click or tap to show a text back with the project summary and focus areas. Technology tags appear on the front.
+- Flips cards on click or tap to show recruiter-focused project context, three engineering highlights, and scoped results where documented. Technology tags appear on the front.
 - Uses a circular curved-arrow control at the top right of each face, with Show details / Show cover tooltips, keyboard access, Escape to return to the front, and reduced-motion support.
 
 ## Technology
@@ -79,7 +79,7 @@ Responsive portfolio cards
 
 The site is intentionally build-free. Repository metadata stays current, while presentation details remain curated in the JSON catalog inside [`index.html`](index.html). Card rendering lives in [`portfolio.js`](portfolio.js).
 
-Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, stack, and focus areas on the back. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
+Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, stack, back overview, engineering highlights, and recorded result. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
 
 The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, ordering, or an open card back. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack; flipping a row expands it to fit the back. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
 
@@ -119,6 +119,12 @@ node --test tests/portfolio.test.cjs
 ├── tests/portfolio.test.cjs # Search, category, metadata, and navigation checks
 └── README.md
 ```
+
+## Updating card backs
+
+Each curated entry's `back` object in `index.html` contains an `overview`, three `highlights`, and an optional `result`. The back explains the problem, engineering decisions, and available evidence for a recruiter. It has its own copy, with technology tags and repository links kept on the front.
+
+All 20 project READMEs were reviewed on November 30, 2026. [README evidence](docs/project-back-evidence.json) records source line links and a SHA-256 fingerprint for each reviewed README. Keep benchmark workload, hardware, sample size, and prototype scope with the claims they qualify. Distinguish automated tests, execution accuracy, HTTP success, analysis oracles, and business outcomes; future work is not a completed achievement.
 
 ## Updating project covers
 

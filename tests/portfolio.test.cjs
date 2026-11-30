@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'portfolio.js'), 'utf8');
 const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const catalog = JSON.parse(page.match(/<script id="project-catalog" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const backEvidence = JSON.parse(fs.readFileSync(path.join(root, 'docs/project-back-evidence.json'), 'utf8'));
 const categories = ['All', 'LLM & Agents', 'GPU & Infra', 'RAG & Eval', 'ML & NLP', 'Apps'];
 
 function element() {
@@ -44,7 +45,7 @@ const repositories = [
 async function load(data = repositories, ok = true, options = {}) {
   const selectors = ['#project-grid', '#empty', '#theme-toggle', '#project-search', '#clear-search', '#project-results'];
   const elements = Object.fromEntries(selectors.map(selector => [selector, element()]));
-  elements['#project-catalog'] = {textContent:JSON.stringify(catalog)};
+  elements['#project-catalog'] = {textContent:JSON.stringify(options.catalog || catalog)};
   elements['#project-grid'].innerHTML = '<p>Loading projects from GitHub…</p>';
   elements['#empty'].hidden = true;
   const buttons = categories.map(category => {
@@ -202,6 +203,7 @@ test('search spans displayed titles, descriptions and stack, ignoring case and e
     ['React TypeScript', [3]],
     ['PDFs LangGraph', [1]],
     ['PyTorch SST-2', [6]],
+    ['FP8 42.6%', [7]],
     ['cafe', [12]],
   ]) {
     app.search(query);
@@ -280,7 +282,7 @@ test('repository language sits between category and stars; links and footer remo
   assert.match(app.grid.innerHTML, /class="repo-language"[^>]*>Not reported<\/span>/);
 });
 
-test('cards render native flip controls and a hidden text back with project focus', async () => {
+test('cards show recruiter context, engineering details and validation evidence on accessible backs', async () => {
   const app = await load();
   app.search('Recruitment');
   assert.match(app.grid.innerHTML, /<button class="card-visual" type="button" data-flip-card/);
@@ -288,12 +290,63 @@ test('cards render native flip controls and a hidden text back with project focu
   assert.match(app.grid.innerHTML, /class="card-back" id="project-back-1" aria-hidden="true" inert/);
   assert.match(app.grid.innerHTML, /<button class="card-flip-control" type="button" data-flip-card/);
   assert.match(app.grid.innerHTML, /aria-controls="project-front-1" title="Show cover"/);
-  assert.match(app.grid.innerHTML, /<h4>Project focus<\/h4>/);
-  assert.match(app.grid.innerHTML, /<li>Job documents<\/li>/);
-  assert.match(app.grid.innerHTML, /<li>Candidate chat<\/li>/);
-  assert.match(app.grid.innerHTML, /<li>Interviews<\/li>/);
-  app.search('Job documents');
+  const back = app.grid.innerHTML.split('<div class="card-back"')[1];
+  assert(back.includes(catalog['technion-genai-recruitment-assistant'].back.overview));
+  assert.match(back, /<h4>Engineering highlights<\/h4>/);
+  assert.match(back, /ModernBERT/);
+  assert.match(back, /explicit consent/);
+  assert.match(back, /128 Python tests/);
+  assert.doesNotMatch(back, /Project focus|class="skill-list"|<a\b/);
+  app.search('ModernBERT consent');
   assert.deepEqual(app.ids(), [1]);
+});
+
+test('every curated project has README-backed recruiter copy and keeps technology tags on the front', async () => {
+  const entries = Object.entries(catalog);
+  const data = entries.map(([slug], index) => repository(100 + index, slug, '2026-11-30T10:00:00Z'));
+  const app = await load(data);
+  const cards = [...app.grid.innerHTML.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]);
+  assert.equal(cards.length, entries.length);
+  assert.deepEqual(Object.keys(backEvidence.projects).sort(), Object.keys(catalog).sort());
+  for (const [index, [slug, project]] of entries.entries()) {
+    const card = cards.find(markup => markup.includes(`aria-labelledby="project-${100 + index}"`));
+    const split = card.indexOf('<div class="card-back"');
+    const front = card.slice(0, split);
+    const back = card.slice(split);
+    assert.notEqual(project.back.overview, project.summary, slug);
+    assert.equal(project.back.highlights.length, 3, slug);
+    assert(back.includes(project.back.overview), slug);
+    assert.equal((front.match(/class="skill-list"/g) || []).length, 1, slug);
+    assert.doesNotMatch(back, /class="skill-list"|class="card-repository"|<a\b|Project focus/);
+    const evidence = backEvidence.projects[slug];
+    assert.match(evidence.readme_sha256, /^[a-f0-9]{64}$/);
+    assert(evidence.claims.overview.length > 0, slug);
+    assert.equal(evidence.claims.highlights.length, 3, slug);
+    assert(evidence.claims.highlights.every(references => references.length > 0), slug);
+    if (project.back.result) {
+      assert(back.includes(project.back.result), slug);
+      assert(evidence.claims.result.length > 0, slug);
+    }
+  }
+});
+
+test('README-derived overview, highlights and results are escaped before rendering', async () => {
+  const customCatalog = JSON.parse(JSON.stringify(catalog));
+  customCatalog['unlisted-web-app'] = {
+    title:'Example project', summary:'Public project description', skills:[], category:'Apps',
+    back:{
+      overview:'<img src=x onerror=alert(1)>',
+      highlights:['<script>alert(1)</script>', 'A & B', '"Quoted" evidence'],
+      result:'<a href="javascript:alert(1)">Click</a>',
+    },
+  };
+  const app = await load([repository(50, 'unlisted-web-app', '2026-11-30T10:00:00Z')], true, {catalog:customCatalog});
+  const back = app.grid.innerHTML.split('<div class="card-back"')[1];
+  assert.match(back, /&lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.match(back, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(back, /A &amp; B/);
+  assert.match(back, /&quot;Quoted&quot; evidence/);
+  assert.doesNotMatch(back, /<script|<img|<a\b/);
 });
 
 test('cover and card clicks flip both ways and keep inactive faces inaccessible', async () => {
@@ -360,10 +413,10 @@ test('IELTS participates in sorting, filtering and flip content without changing
   const app = await load([...repositories, repository(13, 'ielts-study-studio', '2026-11-30T14:00:00Z', {language:'JavaScript'})]);
   assert.equal(app.ids()[0], 13);
   app.select('Apps');
-  app.search('Listening audio');
+  app.search('byte-range');
   assert.deepEqual(app.ids(), [13]);
   assert.match(app.grid.innerHTML, /IELTS Study Studio/);
-  assert.match(app.grid.innerHTML, /<li>Saved progress<\/li>/);
+  assert.match(app.grid.innerHTML, /reading positions and audio settings/);
   assert.match(app.grid.innerHTML, /ielts-study-studio-illustrated.webp/);
   app.selectView('compact');
   assert.deepEqual(app.ids(), [13]);

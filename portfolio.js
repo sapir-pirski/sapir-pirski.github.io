@@ -70,13 +70,14 @@ function catalogEntry(project) {
 
 function presentationFor(project) {
   const curated = catalogEntry(project);
+  const summary = curated?.summary || project.description || 'A public engineering project by Sapir Pirski.';
   return {
     title: curated?.title || project.name,
-    summary: curated?.summary || project.description || 'A public engineering project by Sapir Pirski.',
+    summary,
     skills: curated?.skills || [],
     cover: curated?.coverImage || curated?.detailImage || 'assets/projects/covers/project.svg',
     coverTitle: curated?.titleOverlay ? curated.coverTitle : [],
-    stages: curated?.stages?.map(stage => stage.label) || [],
+    back: curated?.back || {overview:summary, highlights:[]},
   };
 }
 
@@ -98,8 +99,8 @@ function normalizedText(value) {
 }
 
 function searchableText(project) {
-  const {title, summary, skills, stages} = presentationFor(project);
-  return normalizedText([title, summary, ...skills, ...stages].join(' '));
+  const {title, summary, skills, back} = presentationFor(project);
+  return normalizedText([title, summary, ...skills, back.overview, ...back.highlights, back.result || ''].join(' '));
 }
 
 function updateFilterSelection() {
@@ -122,7 +123,7 @@ function render() {
     button.setAttribute('aria-label', `${button.dataset.filter}, ${count} ${count === 1 ? 'project' : 'projects'}`);
   });
   grid.innerHTML = visible.map((project, index) => {
-    const {title, summary, skills, cover, coverTitle, stages} = presentationFor(project);
+    const {title, summary, skills, cover, coverTitle, back} = presentationFor(project);
     return `<article class="project-card" data-category="${escapeHtml(project.category)}" data-flipped="false" aria-labelledby="project-${project.id}">
       <div class="card-inner">
       <div class="card-front" id="project-front-${project.id}" aria-hidden="false">
@@ -141,8 +142,9 @@ function render() {
       <div class="card-back" id="project-back-${project.id}" aria-hidden="true" inert>
         <div class="card-back-heading"><span class="card-category">${escapeHtml(project.category)}</span><button class="card-flip-control" type="button" data-flip-card aria-label="Show ${escapeHtml(title)} cover" aria-controls="project-front-${project.id}" title="Show cover">${flipIcon}</button></div>
         <h3>${escapeHtml(title)}</h3>
-        <p class="card-summary">${escapeHtml(summary)}</p>
-        ${stages.length ? `<div class="card-detail-section"><h4>Project focus</h4><ul class="card-focus">${stages.map(stage => `<li>${escapeHtml(stage)}</li>`).join('')}</ul></div>` : ''}
+        <p class="card-summary">${escapeHtml(back.overview)}</p>
+        ${back.highlights.length ? `<div class="card-detail-section"><h4>Engineering highlights</h4><ul class="card-focus">${back.highlights.map(highlight => `<li>${escapeHtml(highlight)}</li>`).join('')}</ul></div>` : ''}
+        ${back.result ? `<div class="card-detail-section card-result"><h4>Recorded result</h4><p>${escapeHtml(back.result)}</p></div>` : ''}
       </div>
       </div>
     </article>`;
