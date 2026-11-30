@@ -45,7 +45,7 @@
 - Separates the GitHub-reported repository language from the curated project technology stack.
 - Supports responsive phone, tablet, and desktop layouts.
 - Includes accessible light and dark themes with saved user preference.
-- Links project titles to their GitHub repositories and star counts to their stargazers pages, in the current tab.
+- Links project titles to their GitHub repositories, with a trailing GitHub mark, destination tooltip and accessible label. Star counts link to their stargazers pages; both links open in the current tab.
 - Flips cards on click or tap to show recruiter-focused context and five specific project details. Both faces retain the front's dimensions; technology tags appear on the front.
 - Uses a circular curved-arrow control at the top right of each face, with Show details / Show cover tooltips, keyboard access, Escape to return to the front, and reduced-motion support.
 

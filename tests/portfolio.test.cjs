@@ -273,9 +273,11 @@ test('repository language sits between category and stars; links and footer remo
   const cards = [...app.grid.innerHTML.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]);
   for (const card of cards) {
     assert.match(card, /class="card-meta"><div class="card-meta-labels"><span class="card-category">[^<]+<\/span><span class="repo-language"[^>]*>[^<]+<\/span><\/div><a class="repo-stars"/);
-    const title = card.match(/<h3[^>]*><a href="([^"]+)">/);
+    const title = card.match(/<h3[^>]*><a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
     const stars = card.match(/<a class="repo-stars" href="([^"]+)"/);
     assert.equal(stars[1], `${title[1]}/stargazers`);
+    assert.match(title[2], /&nbsp;<svg class="project-github-icon"[^>]*aria-hidden="true"[^>]*focusable="false"/);
+    assert.match(card, /class="project-title-link" aria-label="[^"]+ on GitHub" title="View on GitHub"/);
     assert.equal((card.match(/<a\b/g) || []).length, 2);
     assert.doesNotMatch(card, /card-footer|<time|data-project-details|target=/);
   }
