@@ -125,9 +125,6 @@ html[data-theme=light] .project-card,html[data-theme=light] .filters button{--ca
 .card-focus{display:grid;gap:8px;margin:0;padding-left:20px;font-size:1rem;overflow-wrap:anywhere}
 .card-focus li::marker{color:var(--category-text)}
 .card-back .card-stack{margin:0;padding:0}
-.card-back-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:4px}
-.card-repository{display:inline-flex;align-items:center;min-height:44px;color:var(--category-text);font-size:.875rem;font-weight:600}
-.card-repository:hover{text-decoration:underline;text-underline-offset:4px}
 .card-visual{width:100%;aspect-ratio:16/9;display:block;position:relative;flex:none;overflow:hidden;border:0;padding:0;text-align:left;background:var(--cover-bg);container-type:inline-size;isolation:isolate;cursor:pointer}
 .card-visual:focus-visible{outline:3px solid var(--category-accent);outline-offset:-5px}
 .project-card button:focus-visible{outline-color:var(--category-text)}

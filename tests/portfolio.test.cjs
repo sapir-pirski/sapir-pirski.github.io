@@ -273,8 +273,7 @@ test('repository language sits between category and stars; links and footer remo
     const title = card.match(/<h3[^>]*><a href="([^"]+)">/);
     const stars = card.match(/<a class="repo-stars" href="([^"]+)"/);
     assert.equal(stars[1], `${title[1]}/stargazers`);
-    assert.equal((card.match(/<a\b/g) || []).length, 3);
-    assert(card.includes(`<a class="card-repository" href="${title[1]}">View on GitHub</a>`));
+    assert.equal((card.match(/<a\b/g) || []).length, 2);
     assert.doesNotMatch(card, /card-footer|<time|data-project-details|target=/);
   }
   assert.match(app.grid.innerHTML, /GitHub star count unavailable/);

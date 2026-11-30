@@ -46,7 +46,7 @@
 - Supports responsive phone, tablet, and desktop layouts.
 - Includes accessible light and dark themes with saved user preference.
 - Links project titles to their GitHub repositories and star counts to their stargazers pages, in the current tab.
-- Flips cards on click or tap to show a text back with the project summary, focus areas, and a GitHub link. Technology tags appear on the front.
+- Flips cards on click or tap to show a text back with the project summary and focus areas. Technology tags appear on the front.
 - Uses a circular curved-arrow control at the top right of each face, with Show details / Show cover tooltips, keyboard access, Escape to return to the front, and reduced-motion support.
 
 ## Technology
