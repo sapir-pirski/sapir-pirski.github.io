@@ -47,7 +47,7 @@
 - Includes accessible light and dark themes with saved user preference.
 - Links project titles to their GitHub repositories, with a small, spaced classic GitHub icon, destination tooltip and accessible label. Star counts link to their stargazers pages; both links open in the current tab.
 - Flips cards on click or tap to show recruiter-focused context and five specific project details. Both faces retain the front's dimensions; technology tags appear on the front.
-- Uses a circular curved-arrow control at the top right of each face, with Show details / Show cover tooltips, keyboard access, Escape to return to the front, and reduced-motion support.
+- Supports keyboard access through the cover, Escape to return to the front, and reduced-motion preferences.
 
 ## Technology
 
@@ -81,9 +81,9 @@ The site is intentionally build-free. Repository metadata stays current, while p
 
 Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, stack, back overview, and project details. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
 
-The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, ordering, or an open card back. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack. The front determines each card's dimensions in both views, so flipping never expands the card. The back's text region scrolls when needed, with the return control always visible; the region also supports keyboard scrolling. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
+The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, ordering, or an open card back. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack. The front determines each card's dimensions in both views, so flipping never expands the card. The back's text region scrolls when needed and supports keyboard scrolling. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
 
-Click or tap a card outside its links to flip it. Only one card can show its back at a time: opening another automatically returns the previous card to its front. Both faces have a circular curved-arrow control at the top right, with Show details / Show cover tooltips and project-specific accessible labels. The cover is also a native button that supports Enter and Space; the back's arrow or Escape returns to the front. The inactive face is inert and hidden from assistive technology, and focus moves to the visible face when a keyboard user flips a card. Search and category changes reset cards to their fronts. Both layouts respect reduced-motion preferences.
+Click or tap a card outside its links to flip it. Only one card can show its back at a time: opening another automatically returns the previous card to its front. The cover is a native button with a project-specific accessible label and supports Enter and Space. Click the back or press Escape to return to the front. The inactive face is inert and hidden from assistive technology, and focus moves to the visible face when a keyboard user flips a card. Search and category changes reset cards to their fronts. Both layouts respect reduced-motion preferences.
 
 ## Run locally
 

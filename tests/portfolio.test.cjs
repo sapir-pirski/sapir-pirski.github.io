@@ -112,7 +112,7 @@ function cardFixture(app) {
   const front = element();
   const back = element();
   const coverButton = element();
-  const returnButton = element();
+  const backBody = element();
   const link = element();
   card.dataset.flipped = 'false';
   front.inert = false;
@@ -122,11 +122,11 @@ function cardFixture(app) {
   coverButton.setAttribute('aria-expanded', 'false');
   card.querySelector = selector => ({'.card-front':front, '.card-back':back})[selector];
   front.querySelector = () => coverButton;
-  back.querySelector = () => returnButton;
-  card.contains = node => [card, front, back, coverButton, returnButton, link].includes(node);
+  back.querySelector = selector => selector === '.card-back-body' ? backBody : null;
+  card.contains = node => [card, front, back, coverButton, backBody, link].includes(node);
   for (const [target, interactive, trigger] of [
     [card, false, false], [front, false, false], [back, false, false],
-    [coverButton, true, true], [returnButton, true, true], [link, true, false],
+    [coverButton, true, true], [backBody, false, false], [link, true, false],
   ]) {
     target.closest = selector => {
       if (selector === '.project-card') return card;
@@ -135,7 +135,7 @@ function cardFixture(app) {
     };
     target.focus = () => { app.context.document.activeElement = target; };
   }
-  return {card, front, back, coverButton, returnButton, link,
+  return {card, front, back, coverButton, backBody, link,
     click(target = card) { app.grid.emit('click', {target}); },
   };
 }
@@ -291,14 +291,13 @@ test('cards show recruiter context and project details on accessible backs', asy
   assert.match(app.grid.innerHTML, /<button class="card-visual" type="button" data-flip-card/);
   assert.match(app.grid.innerHTML, /aria-controls="project-back-1" aria-expanded="false"/);
   assert.match(app.grid.innerHTML, /class="card-back" id="project-back-1" aria-hidden="true" inert/);
-  assert.match(app.grid.innerHTML, /<button class="card-flip-control" type="button" data-flip-card/);
-  assert.match(app.grid.innerHTML, /aria-controls="project-front-1" title="Show cover"/);
+  assert.doesNotMatch(app.grid.innerHTML, /card-flip-control|card-flip-hint|title="Show cover"/);
   const back = app.grid.innerHTML.split('<div class="card-back"')[1];
   assert(back.includes(catalog['technion-genai-recruitment-assistant'].back.overview));
   assert.match(back, /<h4>Project details<\/h4>/);
   assert.match(back, /ModernBERT/);
   assert.match(back, /consent-based SQL bookings/);
-  assert.match(back, /class="card-back-body" role="region" aria-label="AI Recruitment Assistant details" tabindex="0"/);
+  assert.match(back, /class="card-back-body" role="region" aria-label="AI Recruitment Assistant details" tabindex="0" aria-keyshortcuts="Escape"/);
   assert.doesNotMatch(back, /Project outcomes|24\/24 focused live-model|only one booking|Key engineering challenge|Recorded result|Project focus|class="skill-list"|<a\b/);
   app.search('ModernBERT consent');
   assert.deepEqual(app.ids(), [1]);
@@ -313,6 +312,7 @@ test('every curated project has README-backed recruiter copy and keeps technolog
   assert.deepEqual(Object.keys(backEvidence.projects).sort(), Object.keys(catalog).sort());
   for (const [index, [slug, project]] of entries.entries()) {
     const card = cards.find(markup => markup.includes(`aria-labelledby="project-${100 + index}"`));
+    assert.doesNotMatch(card, /card-flip-control|card-flip-hint/);
     const split = card.indexOf('<div class="card-back"');
     const front = card.slice(0, split);
     const back = card.slice(split);
@@ -357,7 +357,7 @@ test('README-derived overview and highlights are escaped before rendering', asyn
 
 test('cover and card clicks flip both ways and keep inactive faces inaccessible', async () => {
   const app = await load();
-  const {card, front, back, coverButton, returnButton, click} = cardFixture(app);
+  const {card, front, back, coverButton, backBody, click} = cardFixture(app);
   coverButton.focus();
   click(coverButton);
   assert.equal(card.dataset.flipped, 'true');
@@ -366,7 +366,7 @@ test('cover and card clicks flip both ways and keep inactive faces inaccessible'
   assert.equal(front.attributes['aria-hidden'], 'true');
   assert.equal(back.attributes['aria-hidden'], 'false');
   assert.equal(coverButton.attributes['aria-expanded'], 'true');
-  assert.equal(app.context.document.activeElement, returnButton);
+  assert.equal(app.context.document.activeElement, backBody);
   click(back);
   assert.equal(card.dataset.flipped, 'false');
   assert.equal(front.inert, false);
@@ -376,7 +376,7 @@ test('cover and card clicks flip both ways and keep inactive faces inaccessible'
   assert.equal(coverButton.attributes['aria-expanded'], 'false');
   assert.equal(app.context.document.activeElement, coverButton);
   click();
-  click(returnButton);
+  click(backBody);
   assert.equal(card.dataset.flipped, 'false');
 });
 
@@ -411,7 +411,7 @@ test('opening another card closes the previous one and transfers focus in either
   assert.equal(second.card.dataset.flipped, 'true');
   assert.equal(second.front.inert, true);
   assert.equal(second.back.inert, false);
-  assert.equal(app.context.document.activeElement, second.returnButton);
+  assert.equal(app.context.document.activeElement, second.backBody);
 
   app.selectView('compact');
   first.click(first.front);
@@ -420,8 +420,8 @@ test('opening another card closes the previous one and transfers focus in either
   assert.equal(second.front.inert, false);
   assert.equal(second.back.inert, true);
   assert.equal(second.coverButton.attributes['aria-expanded'], 'false');
-  assert.equal(app.context.document.activeElement, first.returnButton);
-  first.click(first.returnButton);
+  assert.equal(app.context.document.activeElement, first.backBody);
+  first.click(first.backBody);
   assert.equal(first.card.dataset.flipped, 'false');
   assert.equal(second.card.dataset.flipped, 'false');
 
@@ -444,7 +444,7 @@ test('search and category changes release the old open card before replacing the
     current.coverButton.focus();
     current.click(current.coverButton);
     assert.equal(current.card.dataset.flipped, 'true');
-    assert.equal(app.context.document.activeElement, current.returnButton);
+    assert.equal(app.context.document.activeElement, current.backBody);
   }
 });
 
@@ -457,7 +457,7 @@ test('Escape returns to the cover and view switching preserves each card flip st
   app.selectView('compact');
   assert.equal(first.card.dataset.flipped, 'true');
   assert.equal(second.card.dataset.flipped, 'false');
-  const key = {target:first.returnButton, key:'Escape', preventDefault() { this.prevented = true; }};
+  const key = {target:first.backBody, key:'Escape', preventDefault() { this.prevented = true; }};
   app.grid.emit('keydown', key);
   assert.equal(key.prevented, true);
   assert.equal(first.card.dataset.flipped, 'false');
