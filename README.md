@@ -138,6 +138,10 @@ All 20 illustrated covers were created with the built-in image generation tool a
 
 The `main` branch is published directly with GitHub Pages. No framework build, package installation, or deployment service is required.
 
+## License
+
+Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Sapir Pirski.
+
 ---
 
 <div align="center">
