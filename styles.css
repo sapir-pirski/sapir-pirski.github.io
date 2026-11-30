@@ -119,21 +119,22 @@ html[data-theme=light] .project-card,html[data-theme=light] .filters button{--ca
 .project-card[data-flipped=true] .card-front{position:absolute;inset:0;pointer-events:none}
 .project-card[data-flipped=true] .card-back{position:relative;inset:auto;pointer-events:auto}
 .card-back-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.card-return{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 .875rem/1.5 var(--font-sans);cursor:pointer}
-.card-return:hover{border-color:var(--category-text);color:var(--category-text)}
 .card-back .card-summary{font-size:1rem;line-height:1.7}
 .card-detail-section{display:grid;gap:12px}
 .card-detail-section h4{margin:0;color:var(--category-text);font-size:.875rem;font-weight:600}
 .card-focus{display:grid;gap:8px;margin:0;padding-left:20px;font-size:1rem;overflow-wrap:anywhere}
 .card-focus li::marker{color:var(--category-text)}
 .card-back .card-stack{margin:0;padding:0}
-.card-back-actions{margin-top:auto;padding-top:4px}
+.card-back-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:4px}
 .card-repository{display:inline-flex;align-items:center;min-height:44px;color:var(--category-text);font-size:.875rem;font-weight:600}
 .card-repository:hover{text-decoration:underline;text-underline-offset:4px}
 .card-visual{width:100%;aspect-ratio:16/9;display:block;position:relative;flex:none;overflow:hidden;border:0;padding:0;text-align:left;background:var(--cover-bg);container-type:inline-size;isolation:isolate;cursor:pointer}
 .card-visual:focus-visible{outline:3px solid var(--category-accent);outline-offset:-5px}
 .project-card button:focus-visible{outline-color:var(--category-text)}
-.card-flip-hint{position:absolute;z-index:2;right:12px;bottom:12px;padding:6px 10px;border:1px solid rgba(var(--category-rgb),.5);border-radius:6px;background:rgba(11,16,24,.88);color:#f1f5f9;font:500 .875rem/1.5 var(--font-sans)}
+.card-flip-control{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid rgba(var(--category-rgb),.5);border-radius:50%;background:rgba(11,16,24,.88);color:#f1f5f9;cursor:pointer}
+.card-flip-control svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card-visual:hover .card-flip-control,button.card-flip-control:hover{border-color:var(--category-accent);color:var(--category-accent)}
+.card-flip-hint{position:absolute;z-index:2;right:24px;bottom:24px}
 .card-visual img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .card-visual::before,.card-visual::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
 .card-visual::before{background:var(--category-accent);mix-blend-mode:color;opacity:.38}
@@ -165,10 +166,12 @@ html[data-theme=light] .project-card,html[data-theme=light] .filters button{--ca
 .project-grid[data-view=compact]{grid-template-columns:minmax(0,1fr);gap:12px}
 .project-grid[data-view=compact] .card-front{display:grid;grid-template-columns:160px minmax(0,1fr) auto;grid-template-areas:"cover title meta" "cover summary summary" "cover stack stack";align-items:start;gap:8px 20px;padding:16px}
 .project-grid[data-view=compact] .card-back{padding:16px}
-.project-grid[data-view=compact] .card-visual{grid-area:cover;align-self:center;width:160px;aspect-ratio:40/17;border-radius:7px}
+.project-grid[data-view=compact] .card-visual{grid-area:cover;align-self:center;width:160px;min-height:44px;aspect-ratio:40/17;border-radius:7px}
 .project-grid[data-view=compact] .card-visual img{object-position:center bottom}
 .project-grid[data-view=compact] .card-visual::after{background:linear-gradient(0deg,rgba(var(--category-rgb),.18),transparent 80%)}
-.project-grid[data-view=compact] .cover-heading,.project-grid[data-view=compact] .card-flip-hint{display:none}
+.project-grid[data-view=compact] .cover-heading{display:none}
+.project-grid[data-view=compact] .card-flip-hint{width:32px;height:32px;right:6px;bottom:6px}
+.project-grid[data-view=compact] .card-flip-hint svg{width:18px;height:18px}
 .project-grid[data-view=compact] .card-front .card-content{display:contents}
 .project-grid[data-view=compact] .card-front .card-meta{grid-area:meta;gap:10px}
 .project-grid[data-view=compact] .card-front h3{grid-area:title;align-self:center;font-size:1.125rem;line-height:1.35}

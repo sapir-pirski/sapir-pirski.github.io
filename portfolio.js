@@ -10,6 +10,7 @@ const viewButtons = Array.from(document.querySelectorAll('.view-toggle button'))
 const numberFormatter = new Intl.NumberFormat('en-US');
 const hiddenProjects = new Set(['nlp-sequence-modeling','ecommerce-llm-eval-pipeline','customer-churn-ml-analysis']);
 const starIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.5-4.4 6.3-.9z"/></svg>';
+const flipIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>';
 let projects = [];
 let filter = 'All';
 let projectsLoaded = false;
@@ -125,10 +126,10 @@ function render() {
     return `<article class="project-card" data-category="${escapeHtml(project.category)}" data-flipped="false" aria-labelledby="project-${project.id}">
       <div class="card-inner">
       <div class="card-front" id="project-front-${project.id}" aria-hidden="false">
-      <button class="card-visual" type="button" data-flip-card aria-label="Read details about ${escapeHtml(title)}" aria-controls="project-back-${project.id}" aria-expanded="false">
+      <button class="card-visual" type="button" data-flip-card aria-label="Read details about ${escapeHtml(title)}" aria-controls="project-back-${project.id}" aria-expanded="false" title="Show details">
         <img src="${escapeHtml(cover)}" alt="" width="1440" height="810" loading="${index < 2 ? 'eager' : 'lazy'}" fetchpriority="${index === 0 ? 'high' : 'auto'}" decoding="async">
         ${coverTitle.length ? `<span class="cover-heading" aria-hidden="true">${coverTitle.map(line => `<span>${escapeHtml(line)}</span>`).join('')}</span>` : ''}
-        <span class="card-flip-hint" aria-hidden="true">Read details</span>
+        <span class="card-flip-control card-flip-hint" aria-hidden="true">${flipIcon}</span>
       </button>
       <div class="card-content">
         <div class="card-meta"><div class="card-meta-labels"><span class="card-category">${escapeHtml(project.category)}</span><span class="repo-language" data-language="${escapeHtml(project.language || '')}" title="Primary repository language reported by GitHub">${escapeHtml(project.language || 'Not reported')}</span></div>${starCount(project, title)}</div>
@@ -138,12 +139,12 @@ function render() {
       </div>
       </div>
       <div class="card-back" id="project-back-${project.id}" aria-hidden="true" inert>
-        <div class="card-back-heading"><span class="card-category">${escapeHtml(project.category)}</span><button class="card-return" type="button" data-flip-card aria-label="Show ${escapeHtml(title)} cover" aria-controls="project-front-${project.id}">Show cover</button></div>
+        <div class="card-back-heading"><span class="card-category">${escapeHtml(project.category)}</span></div>
         <h3>${escapeHtml(title)}</h3>
         <p class="card-summary">${escapeHtml(summary)}</p>
         ${stages.length ? `<div class="card-detail-section"><h4>Project focus</h4><ul class="card-focus">${stages.map(stage => `<li>${escapeHtml(stage)}</li>`).join('')}</ul></div>` : ''}
         ${skills.length ? `<div class="card-detail-section"><h4>Technologies</h4>${technologyStack(skills)}</div>` : ''}
-        <div class="card-back-actions"><a class="card-repository" href="${escapeHtml(project.html_url)}">View on GitHub</a></div>
+        <div class="card-back-actions"><a class="card-repository" href="${escapeHtml(project.html_url)}">View on GitHub</a><button class="card-flip-control" type="button" data-flip-card aria-label="Show ${escapeHtml(title)} cover" aria-controls="project-front-${project.id}" title="Show cover">${flipIcon}</button></div>
       </div>
       </div>
     </article>`;

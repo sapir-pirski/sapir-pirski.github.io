@@ -47,7 +47,7 @@
 - Includes accessible light and dark themes with saved user preference.
 - Links project titles to their GitHub repositories and star counts to their stargazers pages, in the current tab.
 - Flips cards on click or tap to show a text back with the project summary, focus areas, technology stack, and a GitHub link.
-- Provides keyboard-accessible Read details and Show cover buttons, Escape to return to the front, and reduced-motion support.
+- Uses a circular curved-arrow control at the bottom right of each face, with Show details / Show cover tooltips, keyboard access, Escape to return to the front, and reduced-motion support.
 
 ## Technology
 
@@ -83,7 +83,7 @@ Each catalog entry has an explicit `category`; this overrides the fallback rules
 
 The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, ordering, or an open card back. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack; flipping a row expands it to fit the back. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
 
-Click or tap a card outside its links to flip it. The cover is also a native Read details button that supports Enter and Space; Show cover or Escape returns to the front. The inactive face is inert and hidden from assistive technology, and focus moves to the visible face when a keyboard user flips a card. Search and category changes reset cards to their fronts. Both layouts respect reduced-motion preferences.
+Click or tap a card outside its links to flip it. Both faces have a circular curved-arrow control at the bottom right, with Show details / Show cover tooltips and project-specific accessible labels. The cover is also a native button that supports Enter and Space; the back's arrow or Escape returns to the front. The inactive face is inert and hidden from assistive technology, and focus moves to the visible face when a keyboard user flips a card. Search and category changes reset cards to their fronts. Both layouts respect reduced-motion preferences.
 
 ## Run locally
 

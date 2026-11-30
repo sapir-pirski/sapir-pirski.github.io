@@ -287,7 +287,8 @@ test('cards render native flip controls and a hidden text back with project focu
   assert.match(app.grid.innerHTML, /<button class="card-visual" type="button" data-flip-card/);
   assert.match(app.grid.innerHTML, /aria-controls="project-back-1" aria-expanded="false"/);
   assert.match(app.grid.innerHTML, /class="card-back" id="project-back-1" aria-hidden="true" inert/);
-  assert.match(app.grid.innerHTML, /Show cover<\/button>/);
+  assert.match(app.grid.innerHTML, /<button class="card-flip-control" type="button" data-flip-card/);
+  assert.match(app.grid.innerHTML, /aria-controls="project-front-1" title="Show cover"/);
   assert.match(app.grid.innerHTML, /<h4>Project focus<\/h4>/);
   assert.match(app.grid.innerHTML, /<li>Job documents<\/li>/);
   assert.match(app.grid.innerHTML, /<li>Candidate chat<\/li>/);
