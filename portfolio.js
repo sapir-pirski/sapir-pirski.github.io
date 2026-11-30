@@ -139,12 +139,12 @@ function render() {
       </div>
       </div>
       <div class="card-back" id="project-back-${project.id}" aria-hidden="true" inert>
-        <div class="card-back-heading"><span class="card-category">${escapeHtml(project.category)}</span></div>
+        <div class="card-back-heading"><span class="card-category">${escapeHtml(project.category)}</span><button class="card-flip-control" type="button" data-flip-card aria-label="Show ${escapeHtml(title)} cover" aria-controls="project-front-${project.id}" title="Show cover">${flipIcon}</button></div>
         <h3>${escapeHtml(title)}</h3>
         <p class="card-summary">${escapeHtml(summary)}</p>
         ${stages.length ? `<div class="card-detail-section"><h4>Project focus</h4><ul class="card-focus">${stages.map(stage => `<li>${escapeHtml(stage)}</li>`).join('')}</ul></div>` : ''}
         ${skills.length ? `<div class="card-detail-section"><h4>Technologies</h4>${technologyStack(skills)}</div>` : ''}
-        <div class="card-back-actions"><a class="card-repository" href="${escapeHtml(project.html_url)}">View on GitHub</a><button class="card-flip-control" type="button" data-flip-card aria-label="Show ${escapeHtml(title)} cover" aria-controls="project-front-${project.id}" title="Show cover">${flipIcon}</button></div>
+        <div class="card-back-actions"><a class="card-repository" href="${escapeHtml(project.html_url)}">View on GitHub</a></div>
       </div>
       </div>
     </article>`;
