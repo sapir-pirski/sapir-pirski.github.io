@@ -101,8 +101,9 @@ main,footer{width:min(1180px,calc(100% - 48px));margin:auto}
 html[data-theme=light] .project-card,html[data-theme=light] .filters button{--category-text:var(--category-strong)}
 .project-card a:focus-visible,.filters button:focus-visible{outline-color:var(--category-text)}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
-.filters button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid transparent;border-radius:6px;background:transparent;padding:8px 10px;font:500 .875rem/1.5 var(--font-sans);color:var(--muted);cursor:pointer}
-.filters button:not([data-filter="All"])::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--category-accent);flex:none}
+.filters button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid transparent;border-radius:6px;background:transparent;padding:5px 6px;font:500 .875rem/1.5 var(--font-sans);color:var(--muted);cursor:pointer}
+.filter-label{padding:5px 9px;border-radius:6px;line-height:1.4}
+.filters button:not([data-filter="All"]) .filter-label{background:rgba(var(--category-rgb),.12);color:var(--category-text)}
 .filters button:hover{background:rgba(var(--category-rgb),.08);color:var(--category-text)}
 .filters button.active,.filters button.active:hover{border-color:color-mix(in srgb,var(--category-text) 65%,transparent);background:rgba(var(--category-rgb),.15);color:var(--category-text)}
 .filter-count{min-width:21px;padding:1px 5px;border-radius:4px;background:var(--raised);font:400 .75rem/1.5 var(--font-mono);font-variant-numeric:tabular-nums}
