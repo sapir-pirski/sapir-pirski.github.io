@@ -100,7 +100,7 @@ function normalizedText(value) {
 
 function searchableText(project) {
   const {title, summary, skills, back} = presentationFor(project);
-  return normalizedText([title, summary, ...skills, back.overview, ...back.highlights, back.result || ''].join(' '));
+  return normalizedText([title, summary, ...skills, back.overview, ...back.highlights, back.challenge || ''].join(' '));
 }
 
 function updateFilterSelection() {
@@ -144,7 +144,7 @@ function render() {
         <h3>${escapeHtml(title)}</h3>
         <p class="card-summary">${escapeHtml(back.overview)}</p>
         ${back.highlights.length ? `<div class="card-detail-section"><h4>Engineering highlights</h4><ul class="card-focus">${back.highlights.map(highlight => `<li>${escapeHtml(highlight)}</li>`).join('')}</ul></div>` : ''}
-        ${back.result ? `<div class="card-detail-section card-result"><h4>Recorded result</h4><p>${escapeHtml(back.result)}</p></div>` : ''}
+        ${back.challenge ? `<div class="card-detail-section card-challenge"><h4>Key engineering challenge</h4><p>${escapeHtml(back.challenge)}</p></div>` : ''}
       </div>
       </div>
     </article>`;

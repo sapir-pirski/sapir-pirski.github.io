@@ -203,7 +203,7 @@ test('search spans displayed titles, descriptions and stack, ignoring case and e
     ['React TypeScript', [3]],
     ['PDFs LangGraph', [1]],
     ['PyTorch SST-2', [6]],
-    ['FP8 42.6%', [7]],
+    ['FP8 fairly', [7]],
     ['cafe', [12]],
   ]) {
     app.search(query);
@@ -282,7 +282,7 @@ test('repository language sits between category and stars; links and footer remo
   assert.match(app.grid.innerHTML, /class="repo-language"[^>]*>Not reported<\/span>/);
 });
 
-test('cards show recruiter context, engineering details and validation evidence on accessible backs', async () => {
+test('cards show recruiter context, engineering details and a key challenge on accessible backs', async () => {
   const app = await load();
   app.search('Recruitment');
   assert.match(app.grid.innerHTML, /<button class="card-visual" type="button" data-flip-card/);
@@ -295,8 +295,9 @@ test('cards show recruiter context, engineering details and validation evidence 
   assert.match(back, /<h4>Engineering highlights<\/h4>/);
   assert.match(back, /ModernBERT/);
   assert.match(back, /explicit consent/);
-  assert.match(back, /128 Python tests/);
-  assert.doesNotMatch(back, /Project focus|class="skill-list"|<a\b/);
+  assert.match(back, /<h4>Key engineering challenge<\/h4>/);
+  assert.match(back, /interrupted sessions, and retries—while preventing duplicate bookings/);
+  assert.doesNotMatch(back, /Recorded result|128 Python tests|Project focus|class="skill-list"|<a\b/);
   app.search('ModernBERT consent');
   assert.deepEqual(app.ids(), [1]);
 });
@@ -323,21 +324,25 @@ test('every curated project has README-backed recruiter copy and keeps technolog
     assert(evidence.claims.overview.length > 0, slug);
     assert.equal(evidence.claims.highlights.length, 3, slug);
     assert(evidence.claims.highlights.every(references => references.length > 0), slug);
-    if (project.back.result) {
-      assert(back.includes(project.back.result), slug);
-      assert(evidence.claims.result.length > 0, slug);
-    }
+    assert.equal(typeof project.back.challenge, 'string', slug);
+    assert(project.back.challenge.length > 0, slug);
+    assert(back.includes(project.back.challenge), slug);
+    assert.match(back, /<h4>Key engineering challenge<\/h4>/);
+    assert(evidence.claims.challenge.length > 0, slug);
+    assert.equal(project.back.result, undefined, slug);
+    assert.equal(evidence.claims.result, undefined, slug);
+    assert.doesNotMatch(back, /Recorded result|card-result/);
   }
 });
 
-test('README-derived overview, highlights and results are escaped before rendering', async () => {
+test('README-derived overview, highlights and challenges are escaped before rendering', async () => {
   const customCatalog = JSON.parse(JSON.stringify(catalog));
   customCatalog['unlisted-web-app'] = {
     title:'Example project', summary:'Public project description', skills:[], category:'Apps',
     back:{
       overview:'<img src=x onerror=alert(1)>',
       highlights:['<script>alert(1)</script>', 'A & B', '"Quoted" evidence'],
-      result:'<a href="javascript:alert(1)">Click</a>',
+      challenge:'<a href="javascript:alert(1)">Click</a>',
     },
   };
   const app = await load([repository(50, 'unlisted-web-app', '2026-11-30T10:00:00Z')], true, {catalog:customCatalog});
@@ -346,6 +351,7 @@ test('README-derived overview, highlights and results are escaped before renderi
   assert.match(back, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.match(back, /A &amp; B/);
   assert.match(back, /&quot;Quoted&quot; evidence/);
+  assert.match(back, /&lt;a href=&quot;javascript:alert\(1\)&quot;&gt;Click&lt;\/a&gt;/);
   assert.doesNotMatch(back, /<script|<img|<a\b/);
 });
 
