@@ -283,7 +283,7 @@ test('repository language sits between category and stars; links and footer remo
   assert.match(app.grid.innerHTML, /class="repo-language"[^>]*>Not reported<\/span>/);
 });
 
-test('cards show recruiter context and technical approach on accessible backs', async () => {
+test('cards show recruiter context and project details on accessible backs', async () => {
   const app = await load();
   app.search('Recruitment');
   assert.match(app.grid.innerHTML, /<button class="card-visual" type="button" data-flip-card/);
@@ -293,7 +293,7 @@ test('cards show recruiter context and technical approach on accessible backs', 
   assert.match(app.grid.innerHTML, /aria-controls="project-front-1" title="Show cover"/);
   const back = app.grid.innerHTML.split('<div class="card-back"')[1];
   assert(back.includes(catalog['technion-genai-recruitment-assistant'].back.overview));
-  assert.match(back, /<h4>Technical approach<\/h4>/);
+  assert.match(back, /<h4>Project details<\/h4>/);
   assert.match(back, /ModernBERT/);
   assert.match(back, /consent-based SQL bookings/);
   assert.match(back, /class="card-back-body" role="region" aria-label="AI Recruitment Assistant details" tabindex="0"/);

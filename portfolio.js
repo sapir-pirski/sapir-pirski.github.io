@@ -144,7 +144,7 @@ function render() {
         <div class="card-back-body" role="region" aria-label="${escapeHtml(title)} details" tabindex="0">
         <h3>${escapeHtml(title)}</h3>
         <p class="card-summary">${escapeHtml(back.overview)}</p>
-        ${back.highlights.length ? `<div class="card-detail-section"><h4>Technical approach</h4><ul class="card-focus">${back.highlights.map(highlight => `<li>${escapeHtml(highlight)}</li>`).join('')}</ul></div>` : ''}
+        ${back.highlights.length ? `<div class="card-detail-section"><h4>Project details</h4><ul class="card-focus">${back.highlights.map(highlight => `<li>${escapeHtml(highlight)}</li>`).join('')}</ul></div>` : ''}
         </div>
       </div>
       </div>

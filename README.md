@@ -79,7 +79,7 @@ Responsive portfolio cards
 
 The site is intentionally build-free. Repository metadata stays current, while presentation details remain curated in the JSON catalog inside [`index.html`](index.html). Card rendering lives in [`portfolio.js`](portfolio.js).
 
-Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, stack, back overview, and technical approach. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
+Each catalog entry has an explicit `category`; this overrides the fallback rules for uncatalogued repositories. Search matches every entered word across the displayed title, summary, stack, back overview, and project details. Category badges count all search matches before the category filter is applied, while the screen reader status compares visible cards with the full project collection. Last updated, newest first remains the display order for every search and category.
 
 The Grid / Compact toggle changes the layout of the same cards without resetting search, categories, ordering, or an open card back. Compact rows show a thumbnail, linked title, category, linked stars, readable summary, and technology stack. The front determines each card's dimensions in both views, so flipping never expands the card. The back's text region scrolls when needed, with the return control always visible; the region also supports keyboard scrolling. The chosen view is saved locally as `portfolio-view`; switching continues to work when browser storage is unavailable.
 
@@ -122,7 +122,7 @@ node --test tests/portfolio.test.cjs
 
 ## Updating card backs
 
-Each curated entry's `back` object in `index.html` contains a short `overview` and two `highlights`. Keep the context and technical approach concise so they fit comfortably in Grid view. Technology tags and repository links stay on the front.
+Each curated entry's `back` object in `index.html` contains a short `overview` and two `highlights`, shown under “Project details”. Keep the context and project details concise so they fit comfortably in Grid view. Technology tags and repository links stay on the front.
 
 All 20 project READMEs were reviewed on November 30, 2026. [README evidence](docs/project-back-evidence.json) records source line links and a SHA-256 fingerprint for each reviewed README. Keep the copy grounded in the documented implementation and project scope. Avoid invented gains, unmeasured impact, or presenting future work as a completed achievement.
 
